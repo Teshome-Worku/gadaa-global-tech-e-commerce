@@ -23,3 +23,33 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Dual-handle horizontal price slider thumbs */
+.dual-range-thumb::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #0050cc;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 13, 37, 0.25);
+  cursor: pointer;
+}
+
+.dual-range-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #0050cc;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 13, 37, 0.25);
+  cursor: pointer;
+}
+
+.dual-range-thumb:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #0266ff;
+  outline-offset: 2px;
+}

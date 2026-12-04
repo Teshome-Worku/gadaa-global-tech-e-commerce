@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search, X } from "lucide-react";
-import { PRODUCTS, formatEtb } from "@/data/catalog";
+import { ALL_PRODUCTS, formatEtb } from "@/data/products";
 
 interface SearchBarProps {
   placeholder?: string;
@@ -25,13 +25,11 @@ export function SearchBar({
 
   const matches = useMemo(() => {
     if (trimmed.length < 2) return [];
-    return PRODUCTS.filter(
-      (p) =>
-        p.name.toLowerCase().includes(trimmed) ||
-        p.brand.toLowerCase().includes(trimmed) ||
-        p.categoryLabel.toLowerCase().includes(trimmed) ||
-        p.specs.toLowerCase().includes(trimmed)
-    ).slice(0, 5);
+    const words = trimmed.split(/\s+/).filter(Boolean);
+    return ALL_PRODUCTS.filter((p) => {
+      const hay = `${p.name} ${p.brand} ${p.categoryLabel} ${p.shortSpecifications} ${p.tags.join(" ")}`.toLowerCase();
+      return words.every((w) => hay.includes(w));
+    }).slice(0, 6);
   }, [trimmed]);
 
   useEffect(() => {
@@ -51,7 +49,7 @@ export function SearchBar({
     e.preventDefault();
     if (!query.trim()) return;
     setOpen(false);
-    router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+    router.push(`/products?q=${encodeURIComponent(query.trim())}`);
   }
 
   return (
@@ -131,12 +129,12 @@ export function SearchBar({
                     </p>
                   </div>
                   <span className="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">
-                    {formatEtb(product.priceEtb)}
+                    {formatEtb(product.price)}
                   </span>
                 </Link>
               ))}
               <Link
-                href={`/search?q=${encodeURIComponent(query.trim())}`}
+                href={`/products?q=${encodeURIComponent(query.trim())}`}
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-between px-3 py-2.5 bg-light-surface-container-low text-light-secondary font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change"
               >

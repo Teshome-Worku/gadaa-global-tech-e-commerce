@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Headphones, Home, LayoutGrid, ShoppingCart } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 
 export function MobileBottomNav() {
   const { cartCount } = useStore();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isProducts = pathname?.startsWith("/products");
 
   return (
     <nav
@@ -14,14 +18,22 @@ export function MobileBottomNav() {
     >
       <Link
         href="/"
-        className="flex flex-col items-center gap-0.5 text-light-secondary py-0.5"
+        className={`flex flex-col items-center gap-0.5 py-0.5 transition-colors ${
+          isHome
+            ? "text-light-secondary"
+            : "text-light-on-surface-variant hover:text-light-secondary"
+        }`}
       >
         <Home className="w-5 h-5" aria-hidden="true" />
         <span className="font-label text-label-sm">Home</span>
       </Link>
       <Link
         href="/products"
-        className="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-secondary py-0.5 transition-colors"
+        className={`flex flex-col items-center gap-0.5 py-0.5 transition-colors ${
+          isProducts
+            ? "text-light-secondary"
+            : "text-light-on-surface-variant hover:text-light-secondary"
+        }`}
       >
         <LayoutGrid className="w-5 h-5" aria-hidden="true" />
         <span className="font-label text-label-sm">Shop</span>

@@ -20,7 +20,7 @@ interface StoreContextValue {
   cartCount: number;
   wishlistCount: number;
   toastMessage: string | null;
-  addToCart: (productId: string, productName: string) => void;
+  addToCart: (productId: string, productName: string, quantity?: number) => void;
   toggleWishlist: (productId: string, productName: string) => void;
   isWishlisted: (productId: string) => boolean;
   dismissToast: () => void;
@@ -59,25 +59,33 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return () => clearTimeout(timer);
   }, [toastMessage]);
 
-  const addToCart = useCallback((productId: string, productName: string) => {
-    setCart((prev) => {
-      const existing = prev.find((item) => item.productId === productId);
-      const next = existing
-        ? prev.map((item) =>
-            item.productId === productId
-              ? { ...item, quantity: item.quantity + 1 }
-              : item
-          )
-        : [...prev, { productId, quantity: 1 }];
-      try {
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage write errors
-      }
-      return next;
-    });
-    setToastMessage(`Added ${productName} to cart`);
-  }, []);
+  const addToCart = useCallback(
+    (productId: string, productName: string, quantity = 1) => {
+      const safeQty = Math.max(1, Math.floor(quantity));
+      setCart((prev) => {
+        const existing = prev.find((item) => item.productId === productId);
+        const next = existing
+          ? prev.map((item) =>
+              item.productId === productId
+                ? { ...item, quantity: item.quantity + safeQty }
+                : item
+            )
+          : [...prev, { productId, quantity: safeQty }];
+        try {
+          localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage write errors
+        }
+        return next;
+      });
+      setToastMessage(
+        safeQty > 1
+          ? `Added ${safeQty}x ${productName} to cart`
+          : `Added ${productName} to cart`
+      );
+    },
+    []
+  );
 
   const toggleWishlist = useCallback(
     (productId: string, productName: string) => {

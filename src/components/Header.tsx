@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Heart,
   MapPin,
@@ -18,7 +19,10 @@ import { MobileDrawer } from "./MobileDrawer";
 
 export function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const pathname = usePathname();
   const { cartCount, wishlistCount } = useStore();
+  const isHome = pathname === "/";
+  const isProducts = pathname?.startsWith("/products");
 
   return (
     <>
@@ -169,13 +173,21 @@ export function Header() {
             <div className="flex items-center gap-0.5 lg:gap-1 py-1.5">
               <Link
                 href="/"
-                className="px-2 lg:px-3 py-1.5 rounded font-label text-label-md lg:text-label-lg text-light-secondary bg-light-surface-container-low whitespace-nowrap"
+                className={`px-2 lg:px-3 py-1.5 rounded font-label text-label-md lg:text-label-lg whitespace-nowrap transition-colors duration-state-change ${
+                  isHome
+                    ? "text-light-secondary bg-light-surface-container-low"
+                    : "text-light-on-surface hover:text-light-secondary hover:bg-light-surface-container-low"
+                }`}
               >
                 Home
               </Link>
               <Link
                 href="/products"
-                className="px-2 lg:px-3 py-1.5 rounded font-label text-label-md lg:text-label-lg text-light-on-surface hover:text-light-secondary hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap inline-flex items-center gap-1.5"
+                className={`px-2 lg:px-3 py-1.5 rounded font-label text-label-md lg:text-label-lg transition-colors duration-state-change whitespace-nowrap inline-flex items-center gap-1.5 ${
+                  isProducts
+                    ? "text-light-secondary bg-light-surface-container-low"
+                    : "text-light-on-surface hover:text-light-secondary hover:bg-light-surface-container-low"
+                }`}
               >
                 <span>All Products</span>
                 <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
