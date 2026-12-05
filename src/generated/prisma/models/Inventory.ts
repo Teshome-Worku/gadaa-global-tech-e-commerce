@@ -29,11 +29,13 @@ export type AggregateInventory = {
 export type InventoryAvgAggregateOutputType = {
   quantity: number | null
   reservedQuantity: number | null
+  lowStockThreshold: number | null
 }
 
 export type InventorySumAggregateOutputType = {
   quantity: number | null
   reservedQuantity: number | null
+  lowStockThreshold: number | null
 }
 
 export type InventoryMinAggregateOutputType = {
@@ -41,6 +43,7 @@ export type InventoryMinAggregateOutputType = {
   productId: string | null
   quantity: number | null
   reservedQuantity: number | null
+  lowStockThreshold: number | null
   availableOnRequest: boolean | null
   updatedAt: Date | null
 }
@@ -50,6 +53,7 @@ export type InventoryMaxAggregateOutputType = {
   productId: string | null
   quantity: number | null
   reservedQuantity: number | null
+  lowStockThreshold: number | null
   availableOnRequest: boolean | null
   updatedAt: Date | null
 }
@@ -59,6 +63,7 @@ export type InventoryCountAggregateOutputType = {
   productId: number
   quantity: number
   reservedQuantity: number
+  lowStockThreshold: number
   availableOnRequest: number
   updatedAt: number
   _all: number
@@ -68,11 +73,13 @@ export type InventoryCountAggregateOutputType = {
 export type InventoryAvgAggregateInputType = {
   quantity?: true
   reservedQuantity?: true
+  lowStockThreshold?: true
 }
 
 export type InventorySumAggregateInputType = {
   quantity?: true
   reservedQuantity?: true
+  lowStockThreshold?: true
 }
 
 export type InventoryMinAggregateInputType = {
@@ -80,6 +87,7 @@ export type InventoryMinAggregateInputType = {
   productId?: true
   quantity?: true
   reservedQuantity?: true
+  lowStockThreshold?: true
   availableOnRequest?: true
   updatedAt?: true
 }
@@ -89,6 +97,7 @@ export type InventoryMaxAggregateInputType = {
   productId?: true
   quantity?: true
   reservedQuantity?: true
+  lowStockThreshold?: true
   availableOnRequest?: true
   updatedAt?: true
 }
@@ -98,6 +107,7 @@ export type InventoryCountAggregateInputType = {
   productId?: true
   quantity?: true
   reservedQuantity?: true
+  lowStockThreshold?: true
   availableOnRequest?: true
   updatedAt?: true
   _all?: true
@@ -194,6 +204,7 @@ export type InventoryGroupByOutputType = {
   productId: string
   quantity: number
   reservedQuantity: number
+  lowStockThreshold: number
   availableOnRequest: boolean
   updatedAt: Date
   _count: InventoryCountAggregateOutputType | null
@@ -226,6 +237,7 @@ export type InventoryWhereInput = {
   productId?: Prisma.StringFilter<"Inventory"> | string
   quantity?: Prisma.IntFilter<"Inventory"> | number
   reservedQuantity?: Prisma.IntFilter<"Inventory"> | number
+  lowStockThreshold?: Prisma.IntFilter<"Inventory"> | number
   availableOnRequest?: Prisma.BoolFilter<"Inventory"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
@@ -236,6 +248,7 @@ export type InventoryOrderByWithRelationInput = {
   productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   reservedQuantity?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
   availableOnRequest?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   product?: Prisma.ProductOrderByWithRelationInput
@@ -249,6 +262,7 @@ export type InventoryWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.InventoryWhereInput | Prisma.InventoryWhereInput[]
   quantity?: Prisma.IntFilter<"Inventory"> | number
   reservedQuantity?: Prisma.IntFilter<"Inventory"> | number
+  lowStockThreshold?: Prisma.IntFilter<"Inventory"> | number
   availableOnRequest?: Prisma.BoolFilter<"Inventory"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
@@ -259,6 +273,7 @@ export type InventoryOrderByWithAggregationInput = {
   productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   reservedQuantity?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
   availableOnRequest?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.InventoryCountOrderByAggregateInput
@@ -276,6 +291,7 @@ export type InventoryScalarWhereWithAggregatesInput = {
   productId?: Prisma.StringWithAggregatesFilter<"Inventory"> | string
   quantity?: Prisma.IntWithAggregatesFilter<"Inventory"> | number
   reservedQuantity?: Prisma.IntWithAggregatesFilter<"Inventory"> | number
+  lowStockThreshold?: Prisma.IntWithAggregatesFilter<"Inventory"> | number
   availableOnRequest?: Prisma.BoolWithAggregatesFilter<"Inventory"> | boolean
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Inventory"> | Date | string
 }
@@ -284,6 +300,7 @@ export type InventoryCreateInput = {
   id?: string
   quantity?: number
   reservedQuantity?: number
+  lowStockThreshold?: number
   availableOnRequest?: boolean
   updatedAt?: Date | string
   product: Prisma.ProductCreateNestedOneWithoutInventoryInput
@@ -294,6 +311,7 @@ export type InventoryUncheckedCreateInput = {
   productId: string
   quantity?: number
   reservedQuantity?: number
+  lowStockThreshold?: number
   availableOnRequest?: boolean
   updatedAt?: Date | string
 }
@@ -302,6 +320,7 @@ export type InventoryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   availableOnRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneRequiredWithoutInventoryNestedInput
@@ -312,6 +331,7 @@ export type InventoryUncheckedUpdateInput = {
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   availableOnRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -321,6 +341,7 @@ export type InventoryCreateManyInput = {
   productId: string
   quantity?: number
   reservedQuantity?: number
+  lowStockThreshold?: number
   availableOnRequest?: boolean
   updatedAt?: Date | string
 }
@@ -329,6 +350,7 @@ export type InventoryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   availableOnRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -338,6 +360,7 @@ export type InventoryUncheckedUpdateManyInput = {
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   availableOnRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -352,6 +375,7 @@ export type InventoryCountOrderByAggregateInput = {
   productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   reservedQuantity?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
   availableOnRequest?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -359,6 +383,7 @@ export type InventoryCountOrderByAggregateInput = {
 export type InventoryAvgOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   reservedQuantity?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
 }
 
 export type InventoryMaxOrderByAggregateInput = {
@@ -366,6 +391,7 @@ export type InventoryMaxOrderByAggregateInput = {
   productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   reservedQuantity?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
   availableOnRequest?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -375,6 +401,7 @@ export type InventoryMinOrderByAggregateInput = {
   productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   reservedQuantity?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
   availableOnRequest?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -382,6 +409,7 @@ export type InventoryMinOrderByAggregateInput = {
 export type InventorySumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   reservedQuantity?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
 }
 
 export type InventoryCreateNestedOneWithoutProductInput = {
@@ -420,6 +448,7 @@ export type InventoryCreateWithoutProductInput = {
   id?: string
   quantity?: number
   reservedQuantity?: number
+  lowStockThreshold?: number
   availableOnRequest?: boolean
   updatedAt?: Date | string
 }
@@ -428,6 +457,7 @@ export type InventoryUncheckedCreateWithoutProductInput = {
   id?: string
   quantity?: number
   reservedQuantity?: number
+  lowStockThreshold?: number
   availableOnRequest?: boolean
   updatedAt?: Date | string
 }
@@ -452,6 +482,7 @@ export type InventoryUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   availableOnRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -460,6 +491,7 @@ export type InventoryUncheckedUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   availableOnRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -471,6 +503,7 @@ export type InventorySelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   productId?: boolean
   quantity?: boolean
   reservedQuantity?: boolean
+  lowStockThreshold?: boolean
   availableOnRequest?: boolean
   updatedAt?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -481,6 +514,7 @@ export type InventorySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   productId?: boolean
   quantity?: boolean
   reservedQuantity?: boolean
+  lowStockThreshold?: boolean
   availableOnRequest?: boolean
   updatedAt?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -491,6 +525,7 @@ export type InventorySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   productId?: boolean
   quantity?: boolean
   reservedQuantity?: boolean
+  lowStockThreshold?: boolean
   availableOnRequest?: boolean
   updatedAt?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -501,11 +536,12 @@ export type InventorySelectScalar = {
   productId?: boolean
   quantity?: boolean
   reservedQuantity?: boolean
+  lowStockThreshold?: boolean
   availableOnRequest?: boolean
   updatedAt?: boolean
 }
 
-export type InventoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "quantity" | "reservedQuantity" | "availableOnRequest" | "updatedAt", ExtArgs["result"]["inventory"]>
+export type InventoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "quantity" | "reservedQuantity" | "lowStockThreshold" | "availableOnRequest" | "updatedAt", ExtArgs["result"]["inventory"]>
 export type InventoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }
@@ -526,6 +562,7 @@ export type $InventoryPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     productId: string
     quantity: number
     reservedQuantity: number
+    lowStockThreshold: number
     availableOnRequest: boolean
     updatedAt: Date
   }, ExtArgs["result"]["inventory"]>
@@ -956,6 +993,7 @@ export interface InventoryFieldRefs {
   readonly productId: Prisma.FieldRef<"Inventory", 'String'>
   readonly quantity: Prisma.FieldRef<"Inventory", 'Int'>
   readonly reservedQuantity: Prisma.FieldRef<"Inventory", 'Int'>
+  readonly lowStockThreshold: Prisma.FieldRef<"Inventory", 'Int'>
   readonly availableOnRequest: Prisma.FieldRef<"Inventory", 'Boolean'>
   readonly updatedAt: Prisma.FieldRef<"Inventory", 'DateTime'>
 }

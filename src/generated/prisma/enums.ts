@@ -37,11 +37,36 @@ export type FulfillmentMethod = (typeof FulfillmentMethod)[keyof typeof Fulfillm
 export const OrderStatus = {
   PENDING_CONFIRMATION: 'PENDING_CONFIRMATION',
   CONFIRMED: 'CONFIRMED',
-  CANCELLED: 'CANCELLED',
-  COMPLETED: 'COMPLETED'
+  PROCESSING: 'PROCESSING',
+  READY_FOR_PICKUP: 'READY_FOR_PICKUP',
+  OUT_FOR_DELIVERY: 'OUT_FOR_DELIVERY',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
 } as const
 
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+
+
+export const StaffRole = {
+  ADMIN: 'ADMIN',
+  STAFF: 'STAFF'
+} as const
+
+export type StaffRole = (typeof StaffRole)[keyof typeof StaffRole]
+
+
+export const StockMovementType = {
+  ORDER_RESERVED: 'ORDER_RESERVED',
+  ORDER_FULFILLED: 'ORDER_FULFILLED',
+  ORDER_CANCELLED_RELEASE: 'ORDER_CANCELLED_RELEASE',
+  RESTOCK: 'RESTOCK',
+  DAMAGED: 'DAMAGED',
+  CORRECTION: 'CORRECTION',
+  RETURNED: 'RETURNED',
+  OTHER: 'OTHER'
+} as const
+
+export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
 
 
 export const PaymentStatus = {

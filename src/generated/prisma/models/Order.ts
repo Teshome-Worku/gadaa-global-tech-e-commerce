@@ -71,6 +71,9 @@ export type OrderMinAggregateOutputType = {
   telegramNotifiedAt: Date | null
   telegramLastError: string | null
   telegramRetryCount: number | null
+  lastTelegramStatusNotified: $Enums.OrderStatus | null
+  inventoryReleasedAt: Date | null
+  inventoryDeductedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -104,6 +107,9 @@ export type OrderMaxAggregateOutputType = {
   telegramNotifiedAt: Date | null
   telegramLastError: string | null
   telegramRetryCount: number | null
+  lastTelegramStatusNotified: $Enums.OrderStatus | null
+  inventoryReleasedAt: Date | null
+  inventoryDeductedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -137,6 +143,9 @@ export type OrderCountAggregateOutputType = {
   telegramNotifiedAt: number
   telegramLastError: number
   telegramRetryCount: number
+  lastTelegramStatusNotified: number
+  inventoryReleasedAt: number
+  inventoryDeductedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -188,6 +197,9 @@ export type OrderMinAggregateInputType = {
   telegramNotifiedAt?: true
   telegramLastError?: true
   telegramRetryCount?: true
+  lastTelegramStatusNotified?: true
+  inventoryReleasedAt?: true
+  inventoryDeductedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -221,6 +233,9 @@ export type OrderMaxAggregateInputType = {
   telegramNotifiedAt?: true
   telegramLastError?: true
   telegramRetryCount?: true
+  lastTelegramStatusNotified?: true
+  inventoryReleasedAt?: true
+  inventoryDeductedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -254,6 +269,9 @@ export type OrderCountAggregateInputType = {
   telegramNotifiedAt?: true
   telegramLastError?: true
   telegramRetryCount?: true
+  lastTelegramStatusNotified?: true
+  inventoryReleasedAt?: true
+  inventoryDeductedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -374,6 +392,9 @@ export type OrderGroupByOutputType = {
   telegramNotifiedAt: Date | null
   telegramLastError: string | null
   telegramRetryCount: number
+  lastTelegramStatusNotified: $Enums.OrderStatus | null
+  inventoryReleasedAt: Date | null
+  inventoryDeductedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: OrderCountAggregateOutputType | null
@@ -430,9 +451,14 @@ export type OrderWhereInput = {
   telegramNotifiedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   telegramLastError?: Prisma.StringNullableFilter<"Order"> | string | null
   telegramRetryCount?: Prisma.IntFilter<"Order"> | number
+  lastTelegramStatusNotified?: Prisma.EnumOrderStatusNullableFilter<"Order"> | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  inventoryDeductedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   items?: Prisma.OrderItemListRelationFilter
+  statusHistory?: Prisma.OrderStatusHistoryListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -464,9 +490,14 @@ export type OrderOrderByWithRelationInput = {
   telegramNotifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   telegramLastError?: Prisma.SortOrderInput | Prisma.SortOrder
   telegramRetryCount?: Prisma.SortOrder
+  lastTelegramStatusNotified?: Prisma.SortOrderInput | Prisma.SortOrder
+  inventoryReleasedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  inventoryDeductedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   items?: Prisma.OrderItemOrderByRelationAggregateInput
+  statusHistory?: Prisma.OrderStatusHistoryOrderByRelationAggregateInput
+  stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -501,9 +532,14 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   telegramNotifiedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   telegramLastError?: Prisma.StringNullableFilter<"Order"> | string | null
   telegramRetryCount?: Prisma.IntFilter<"Order"> | number
+  lastTelegramStatusNotified?: Prisma.EnumOrderStatusNullableFilter<"Order"> | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  inventoryDeductedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   items?: Prisma.OrderItemListRelationFilter
+  statusHistory?: Prisma.OrderStatusHistoryListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
 }, "id" | "orderNumber" | "confirmationToken" | "idempotencyKey">
 
 export type OrderOrderByWithAggregationInput = {
@@ -535,6 +571,9 @@ export type OrderOrderByWithAggregationInput = {
   telegramNotifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   telegramLastError?: Prisma.SortOrderInput | Prisma.SortOrder
   telegramRetryCount?: Prisma.SortOrder
+  lastTelegramStatusNotified?: Prisma.SortOrderInput | Prisma.SortOrder
+  inventoryReleasedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  inventoryDeductedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrderCountOrderByAggregateInput
@@ -576,6 +615,9 @@ export type OrderScalarWhereWithAggregatesInput = {
   telegramNotifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   telegramLastError?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   telegramRetryCount?: Prisma.IntWithAggregatesFilter<"Order"> | number
+  lastTelegramStatusNotified?: Prisma.EnumOrderStatusNullableWithAggregatesFilter<"Order"> | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+  inventoryDeductedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
 }
@@ -609,9 +651,14 @@ export type OrderCreateInput = {
   telegramNotifiedAt?: Date | string | null
   telegramLastError?: string | null
   telegramRetryCount?: number
+  lastTelegramStatusNotified?: $Enums.OrderStatus | null
+  inventoryReleasedAt?: Date | string | null
+  inventoryDeductedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
@@ -643,9 +690,14 @@ export type OrderUncheckedCreateInput = {
   telegramNotifiedAt?: Date | string | null
   telegramLastError?: string | null
   telegramRetryCount?: number
+  lastTelegramStatusNotified?: $Enums.OrderStatus | null
+  inventoryReleasedAt?: Date | string | null
+  inventoryDeductedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
@@ -677,9 +729,14 @@ export type OrderUpdateInput = {
   telegramNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   telegramLastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastTelegramStatusNotified?: Prisma.NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventoryDeductedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -711,9 +768,14 @@ export type OrderUncheckedUpdateInput = {
   telegramNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   telegramLastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastTelegramStatusNotified?: Prisma.NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventoryDeductedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
@@ -745,6 +807,9 @@ export type OrderCreateManyInput = {
   telegramNotifiedAt?: Date | string | null
   telegramLastError?: string | null
   telegramRetryCount?: number
+  lastTelegramStatusNotified?: $Enums.OrderStatus | null
+  inventoryReleasedAt?: Date | string | null
+  inventoryDeductedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -778,6 +843,9 @@ export type OrderUpdateManyMutationInput = {
   telegramNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   telegramLastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastTelegramStatusNotified?: Prisma.NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventoryDeductedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -811,6 +879,9 @@ export type OrderUncheckedUpdateManyInput = {
   telegramNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   telegramLastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastTelegramStatusNotified?: Prisma.NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventoryDeductedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -844,6 +915,9 @@ export type OrderCountOrderByAggregateInput = {
   telegramNotifiedAt?: Prisma.SortOrder
   telegramLastError?: Prisma.SortOrder
   telegramRetryCount?: Prisma.SortOrder
+  lastTelegramStatusNotified?: Prisma.SortOrder
+  inventoryReleasedAt?: Prisma.SortOrder
+  inventoryDeductedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -885,6 +959,9 @@ export type OrderMaxOrderByAggregateInput = {
   telegramNotifiedAt?: Prisma.SortOrder
   telegramLastError?: Prisma.SortOrder
   telegramRetryCount?: Prisma.SortOrder
+  lastTelegramStatusNotified?: Prisma.SortOrder
+  inventoryReleasedAt?: Prisma.SortOrder
+  inventoryDeductedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -918,6 +995,9 @@ export type OrderMinOrderByAggregateInput = {
   telegramNotifiedAt?: Prisma.SortOrder
   telegramLastError?: Prisma.SortOrder
   telegramRetryCount?: Prisma.SortOrder
+  lastTelegramStatusNotified?: Prisma.SortOrder
+  inventoryReleasedAt?: Prisma.SortOrder
+  inventoryDeductedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -933,6 +1013,11 @@ export type OrderSumOrderByAggregateInput = {
 export type OrderScalarRelationFilter = {
   is?: Prisma.OrderWhereInput
   isNot?: Prisma.OrderWhereInput
+}
+
+export type OrderNullableScalarRelationFilter = {
+  is?: Prisma.OrderWhereInput | null
+  isNot?: Prisma.OrderWhereInput | null
 }
 
 export type EnumFulfillmentMethodFieldUpdateOperationsInput = {
@@ -959,6 +1044,10 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type NullableEnumOrderStatusFieldUpdateOperationsInput = {
+  set?: $Enums.OrderStatus | null
+}
+
 export type OrderCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.OrderCreateOrConnectWithoutItemsInput
@@ -971,6 +1060,36 @@ export type OrderUpdateOneRequiredWithoutItemsNestedInput = {
   upsert?: Prisma.OrderUpsertWithoutItemsInput
   connect?: Prisma.OrderWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutItemsInput, Prisma.OrderUpdateWithoutItemsInput>, Prisma.OrderUncheckedUpdateWithoutItemsInput>
+}
+
+export type OrderCreateNestedOneWithoutStatusHistoryInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStatusHistoryInput, Prisma.OrderUncheckedCreateWithoutStatusHistoryInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStatusHistoryInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutStatusHistoryNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStatusHistoryInput, Prisma.OrderUncheckedCreateWithoutStatusHistoryInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStatusHistoryInput
+  upsert?: Prisma.OrderUpsertWithoutStatusHistoryInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutStatusHistoryInput, Prisma.OrderUpdateWithoutStatusHistoryInput>, Prisma.OrderUncheckedUpdateWithoutStatusHistoryInput>
+}
+
+export type OrderCreateNestedOneWithoutStockMovementsInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStockMovementsInput, Prisma.OrderUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStockMovementsInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneWithoutStockMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStockMovementsInput, Prisma.OrderUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStockMovementsInput
+  upsert?: Prisma.OrderUpsertWithoutStockMovementsInput
+  disconnect?: Prisma.OrderWhereInput | boolean
+  delete?: Prisma.OrderWhereInput | boolean
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutStockMovementsInput, Prisma.OrderUpdateWithoutStockMovementsInput>, Prisma.OrderUncheckedUpdateWithoutStockMovementsInput>
 }
 
 export type OrderCreateWithoutItemsInput = {
@@ -1002,8 +1121,13 @@ export type OrderCreateWithoutItemsInput = {
   telegramNotifiedAt?: Date | string | null
   telegramLastError?: string | null
   telegramRetryCount?: number
+  lastTelegramStatusNotified?: $Enums.OrderStatus | null
+  inventoryReleasedAt?: Date | string | null
+  inventoryDeductedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutItemsInput = {
@@ -1035,8 +1159,13 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   telegramNotifiedAt?: Date | string | null
   telegramLastError?: string | null
   telegramRetryCount?: number
+  lastTelegramStatusNotified?: $Enums.OrderStatus | null
+  inventoryReleasedAt?: Date | string | null
+  inventoryDeductedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutItemsInput = {
@@ -1084,8 +1213,13 @@ export type OrderUpdateWithoutItemsInput = {
   telegramNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   telegramLastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastTelegramStatusNotified?: Prisma.NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventoryDeductedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutItemsInput = {
@@ -1117,8 +1251,349 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   telegramNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   telegramLastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastTelegramStatusNotified?: Prisma.NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventoryDeductedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderCreateWithoutStatusHistoryInput = {
+  id?: string
+  orderNumber: string
+  confirmationToken: string
+  idempotencyKey: string
+  customerName: string
+  customerPhone: string
+  customerEmail?: string | null
+  fulfillmentMethod: $Enums.FulfillmentMethod
+  deliveryCity?: string | null
+  deliveryArea?: string | null
+  deliveryDirections?: string | null
+  deliveryAddress?: string | null
+  customerNote?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deliveryFeeConfirmed?: boolean
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  paymentMethod?: $Enums.PaymentMethod
+  paymentProvider?: string | null
+  paymentReference?: string | null
+  telegramNotificationStatus?: $Enums.TelegramNotificationStatus
+  telegramNotifiedAt?: Date | string | null
+  telegramLastError?: string | null
+  telegramRetryCount?: number
+  lastTelegramStatusNotified?: $Enums.OrderStatus | null
+  inventoryReleasedAt?: Date | string | null
+  inventoryDeductedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutStatusHistoryInput = {
+  id?: string
+  orderNumber: string
+  confirmationToken: string
+  idempotencyKey: string
+  customerName: string
+  customerPhone: string
+  customerEmail?: string | null
+  fulfillmentMethod: $Enums.FulfillmentMethod
+  deliveryCity?: string | null
+  deliveryArea?: string | null
+  deliveryDirections?: string | null
+  deliveryAddress?: string | null
+  customerNote?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deliveryFeeConfirmed?: boolean
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  paymentMethod?: $Enums.PaymentMethod
+  paymentProvider?: string | null
+  paymentReference?: string | null
+  telegramNotificationStatus?: $Enums.TelegramNotificationStatus
+  telegramNotifiedAt?: Date | string | null
+  telegramLastError?: string | null
+  telegramRetryCount?: number
+  lastTelegramStatusNotified?: $Enums.OrderStatus | null
+  inventoryReleasedAt?: Date | string | null
+  inventoryDeductedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutStatusHistoryInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutStatusHistoryInput, Prisma.OrderUncheckedCreateWithoutStatusHistoryInput>
+}
+
+export type OrderUpsertWithoutStatusHistoryInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutStatusHistoryInput, Prisma.OrderUncheckedUpdateWithoutStatusHistoryInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutStatusHistoryInput, Prisma.OrderUncheckedCreateWithoutStatusHistoryInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutStatusHistoryInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutStatusHistoryInput, Prisma.OrderUncheckedUpdateWithoutStatusHistoryInput>
+}
+
+export type OrderUpdateWithoutStatusHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfillmentMethod?: Prisma.EnumFulfillmentMethodFieldUpdateOperationsInput | $Enums.FulfillmentMethod
+  deliveryCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryDirections?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deliveryFeeConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramNotificationStatus?: Prisma.EnumTelegramNotificationStatusFieldUpdateOperationsInput | $Enums.TelegramNotificationStatus
+  telegramNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramLastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastTelegramStatusNotified?: Prisma.NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventoryDeductedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutStatusHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfillmentMethod?: Prisma.EnumFulfillmentMethodFieldUpdateOperationsInput | $Enums.FulfillmentMethod
+  deliveryCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryDirections?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deliveryFeeConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramNotificationStatus?: Prisma.EnumTelegramNotificationStatusFieldUpdateOperationsInput | $Enums.TelegramNotificationStatus
+  telegramNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramLastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastTelegramStatusNotified?: Prisma.NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventoryDeductedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderCreateWithoutStockMovementsInput = {
+  id?: string
+  orderNumber: string
+  confirmationToken: string
+  idempotencyKey: string
+  customerName: string
+  customerPhone: string
+  customerEmail?: string | null
+  fulfillmentMethod: $Enums.FulfillmentMethod
+  deliveryCity?: string | null
+  deliveryArea?: string | null
+  deliveryDirections?: string | null
+  deliveryAddress?: string | null
+  customerNote?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deliveryFeeConfirmed?: boolean
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  paymentMethod?: $Enums.PaymentMethod
+  paymentProvider?: string | null
+  paymentReference?: string | null
+  telegramNotificationStatus?: $Enums.TelegramNotificationStatus
+  telegramNotifiedAt?: Date | string | null
+  telegramLastError?: string | null
+  telegramRetryCount?: number
+  lastTelegramStatusNotified?: $Enums.OrderStatus | null
+  inventoryReleasedAt?: Date | string | null
+  inventoryDeductedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutStockMovementsInput = {
+  id?: string
+  orderNumber: string
+  confirmationToken: string
+  idempotencyKey: string
+  customerName: string
+  customerPhone: string
+  customerEmail?: string | null
+  fulfillmentMethod: $Enums.FulfillmentMethod
+  deliveryCity?: string | null
+  deliveryArea?: string | null
+  deliveryDirections?: string | null
+  deliveryAddress?: string | null
+  customerNote?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deliveryFeeConfirmed?: boolean
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  paymentMethod?: $Enums.PaymentMethod
+  paymentProvider?: string | null
+  paymentReference?: string | null
+  telegramNotificationStatus?: $Enums.TelegramNotificationStatus
+  telegramNotifiedAt?: Date | string | null
+  telegramLastError?: string | null
+  telegramRetryCount?: number
+  lastTelegramStatusNotified?: $Enums.OrderStatus | null
+  inventoryReleasedAt?: Date | string | null
+  inventoryDeductedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutStockMovementsInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutStockMovementsInput, Prisma.OrderUncheckedCreateWithoutStockMovementsInput>
+}
+
+export type OrderUpsertWithoutStockMovementsInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutStockMovementsInput, Prisma.OrderUncheckedUpdateWithoutStockMovementsInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutStockMovementsInput, Prisma.OrderUncheckedCreateWithoutStockMovementsInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutStockMovementsInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutStockMovementsInput, Prisma.OrderUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type OrderUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfillmentMethod?: Prisma.EnumFulfillmentMethodFieldUpdateOperationsInput | $Enums.FulfillmentMethod
+  deliveryCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryDirections?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deliveryFeeConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramNotificationStatus?: Prisma.EnumTelegramNotificationStatusFieldUpdateOperationsInput | $Enums.TelegramNotificationStatus
+  telegramNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramLastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastTelegramStatusNotified?: Prisma.NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventoryDeductedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfillmentMethod?: Prisma.EnumFulfillmentMethodFieldUpdateOperationsInput | $Enums.FulfillmentMethod
+  deliveryCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryDirections?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  deliveryFeeConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramNotificationStatus?: Prisma.EnumTelegramNotificationStatusFieldUpdateOperationsInput | $Enums.TelegramNotificationStatus
+  telegramNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramLastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastTelegramStatusNotified?: Prisma.NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+  inventoryReleasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventoryDeductedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 
@@ -1128,10 +1603,14 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
 
 export type OrderCountOutputType = {
   items: number
+  statusHistory: number
+  stockMovements: number
 }
 
 export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | OrderCountOutputTypeCountItemsArgs
+  statusHistory?: boolean | OrderCountOutputTypeCountStatusHistoryArgs
+  stockMovements?: boolean | OrderCountOutputTypeCountStockMovementsArgs
 }
 
 /**
@@ -1149,6 +1628,20 @@ export type OrderCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
  */
 export type OrderCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OrderItemWhereInput
+}
+
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountStatusHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderStatusHistoryWhereInput
+}
+
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
 }
 
 
@@ -1181,9 +1674,14 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   telegramNotifiedAt?: boolean
   telegramLastError?: boolean
   telegramRetryCount?: boolean
+  lastTelegramStatusNotified?: boolean
+  inventoryReleasedAt?: boolean
+  inventoryDeductedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
+  statusHistory?: boolean | Prisma.Order$statusHistoryArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Order$stockMovementsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -1216,6 +1714,9 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   telegramNotifiedAt?: boolean
   telegramLastError?: boolean
   telegramRetryCount?: boolean
+  lastTelegramStatusNotified?: boolean
+  inventoryReleasedAt?: boolean
+  inventoryDeductedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["order"]>
@@ -1249,6 +1750,9 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   telegramNotifiedAt?: boolean
   telegramLastError?: boolean
   telegramRetryCount?: boolean
+  lastTelegramStatusNotified?: boolean
+  inventoryReleasedAt?: boolean
+  inventoryDeductedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["order"]>
@@ -1282,13 +1786,18 @@ export type OrderSelectScalar = {
   telegramNotifiedAt?: boolean
   telegramLastError?: boolean
   telegramRetryCount?: boolean
+  lastTelegramStatusNotified?: boolean
+  inventoryReleasedAt?: boolean
+  inventoryDeductedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderNumber" | "confirmationToken" | "idempotencyKey" | "customerName" | "customerPhone" | "customerEmail" | "fulfillmentMethod" | "deliveryCity" | "deliveryArea" | "deliveryDirections" | "deliveryAddress" | "customerNote" | "subtotal" | "discountTotal" | "deliveryFee" | "deliveryFeeConfirmed" | "total" | "currency" | "status" | "paymentStatus" | "paymentMethod" | "paymentProvider" | "paymentReference" | "telegramNotificationStatus" | "telegramNotifiedAt" | "telegramLastError" | "telegramRetryCount" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderNumber" | "confirmationToken" | "idempotencyKey" | "customerName" | "customerPhone" | "customerEmail" | "fulfillmentMethod" | "deliveryCity" | "deliveryArea" | "deliveryDirections" | "deliveryAddress" | "customerNote" | "subtotal" | "discountTotal" | "deliveryFee" | "deliveryFeeConfirmed" | "total" | "currency" | "status" | "paymentStatus" | "paymentMethod" | "paymentProvider" | "paymentReference" | "telegramNotificationStatus" | "telegramNotifiedAt" | "telegramLastError" | "telegramRetryCount" | "lastTelegramStatusNotified" | "inventoryReleasedAt" | "inventoryDeductedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
+  statusHistory?: boolean | Prisma.Order$statusHistoryArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Order$stockMovementsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1298,6 +1807,8 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Order"
   objects: {
     items: Prisma.$OrderItemPayload<ExtArgs>[]
+    statusHistory: Prisma.$OrderStatusHistoryPayload<ExtArgs>[]
+    stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1328,6 +1839,9 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     telegramNotifiedAt: Date | null
     telegramLastError: string | null
     telegramRetryCount: number
+    lastTelegramStatusNotified: $Enums.OrderStatus | null
+    inventoryReleasedAt: Date | null
+    inventoryDeductedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["order"]>
@@ -1725,6 +2239,8 @@ readonly fields: OrderFieldRefs;
 export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   items<T extends Prisma.Order$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  statusHistory<T extends Prisma.Order$statusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$statusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockMovements<T extends Prisma.Order$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1782,6 +2298,9 @@ export interface OrderFieldRefs {
   readonly telegramNotifiedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly telegramLastError: Prisma.FieldRef<"Order", 'String'>
   readonly telegramRetryCount: Prisma.FieldRef<"Order", 'Int'>
+  readonly lastTelegramStatusNotified: Prisma.FieldRef<"Order", 'OrderStatus'>
+  readonly inventoryReleasedAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly inventoryDeductedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
 }
@@ -2198,6 +2717,54 @@ export type Order$itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.OrderItemScalarFieldEnum | Prisma.OrderItemScalarFieldEnum[]
+}
+
+/**
+ * Order.statusHistory
+ */
+export type Order$statusHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrderStatusHistory
+   */
+  select?: Prisma.OrderStatusHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrderStatusHistory
+   */
+  omit?: Prisma.OrderStatusHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrderStatusHistoryInclude<ExtArgs> | null
+  where?: Prisma.OrderStatusHistoryWhereInput
+  orderBy?: Prisma.OrderStatusHistoryOrderByWithRelationInput | Prisma.OrderStatusHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.OrderStatusHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrderStatusHistoryScalarFieldEnum | Prisma.OrderStatusHistoryScalarFieldEnum[]
+}
+
+/**
+ * Order.stockMovements
+ */
+export type Order$stockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
 }
 
 /**

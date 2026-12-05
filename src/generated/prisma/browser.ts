@@ -52,3 +52,23 @@ export type Order = Prisma.OrderModel
  * 
  */
 export type OrderItem = Prisma.OrderItemModel
+/**
+ * Model StaffUser
+ * 
+ */
+export type StaffUser = Prisma.StaffUserModel
+/**
+ * Model StaffSession
+ * 
+ */
+export type StaffSession = Prisma.StaffSessionModel
+/**
+ * Model OrderStatusHistory
+ * 
+ */
+export type OrderStatusHistory = Prisma.OrderStatusHistoryModel
+/**
+ * Model StockMovement
+ * 
+ */
+export type StockMovement = Prisma.StockMovementModel

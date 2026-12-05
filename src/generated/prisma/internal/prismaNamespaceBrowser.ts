@@ -57,7 +57,11 @@ export const ModelName = {
   ProductImage: 'ProductImage',
   Inventory: 'Inventory',
   Order: 'Order',
-  OrderItem: 'OrderItem'
+  OrderItem: 'OrderItem',
+  StaffUser: 'StaffUser',
+  StaffSession: 'StaffSession',
+  OrderStatusHistory: 'OrderStatusHistory',
+  StockMovement: 'StockMovement'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -151,6 +155,7 @@ export const InventoryScalarFieldEnum = {
   productId: 'productId',
   quantity: 'quantity',
   reservedQuantity: 'reservedQuantity',
+  lowStockThreshold: 'lowStockThreshold',
   availableOnRequest: 'availableOnRequest',
   updatedAt: 'updatedAt'
 } as const
@@ -187,6 +192,9 @@ export const OrderScalarFieldEnum = {
   telegramNotifiedAt: 'telegramNotifiedAt',
   telegramLastError: 'telegramLastError',
   telegramRetryCount: 'telegramRetryCount',
+  lastTelegramStatusNotified: 'lastTelegramStatusNotified',
+  inventoryReleasedAt: 'inventoryReleasedAt',
+  inventoryDeductedAt: 'inventoryDeductedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -211,6 +219,68 @@ export const OrderItemScalarFieldEnum = {
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
+
+
+export const StaffUserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  role: 'role',
+  passwordHash: 'passwordHash',
+  isActive: 'isActive',
+  lastLoginAt: 'lastLoginAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffUserScalarFieldEnum = (typeof StaffUserScalarFieldEnum)[keyof typeof StaffUserScalarFieldEnum]
+
+
+export const StaffSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+} as const
+
+export type StaffSessionScalarFieldEnum = (typeof StaffSessionScalarFieldEnum)[keyof typeof StaffSessionScalarFieldEnum]
+
+
+export const OrderStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  paymentNote: 'paymentNote',
+  note: 'note',
+  changedById: 'changedById',
+  changedByName: 'changedByName',
+  createdAt: 'createdAt'
+} as const
+
+export type OrderStatusHistoryScalarFieldEnum = (typeof OrderStatusHistoryScalarFieldEnum)[keyof typeof OrderStatusHistoryScalarFieldEnum]
+
+
+export const StockMovementScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  orderId: 'orderId',
+  staffUserId: 'staffUserId',
+  actorName: 'actorName',
+  movementType: 'movementType',
+  quantityChanged: 'quantityChanged',
+  previousQuantity: 'previousQuantity',
+  newQuantity: 'newQuantity',
+  previousReserved: 'previousReserved',
+  newReserved: 'newReserved',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
 
 
 export const SortOrder = {

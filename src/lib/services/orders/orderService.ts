@@ -7,6 +7,7 @@ import {
   PaymentStatus,
   Prisma,
   ProductStatus,
+  StockMovementType,
 } from "@/generated/prisma/client";
 import { getPrismaClient, isDatabaseConfigured } from "@/lib/db/prisma";
 import {
@@ -252,6 +253,9 @@ export async function placeGuestOrder(
           lineTotalSantim: number;
           lineSavingsSantim: number;
           isOnRequest: boolean;
+          physicalQuantity: number;
+          previousReserved: number;
+          newReserved: number;
         }
 
         const preparedLines: PreparedOrderLine[] = [];
@@ -292,8 +296,15 @@ export async function placeGuestOrder(
           `;
 
           let isOnRequest = false;
+          let physicalQuantity = product.inventory.quantity;
+          let previousReserved = product.inventory.reservedQuantity;
+          let newReserved = product.inventory.reservedQuantity;
 
-          if (reservedRows.length === 0) {
+          if (reservedRows.length === 1) {
+            physicalQuantity = reservedRows[0].quantity;
+            newReserved = reservedRows[0].reservedQuantity;
+            previousReserved = newReserved - reqItem.quantity;
+          } else {
             // Lock inventory row to inspect authoritative availability inside transaction
             const lockedRows = await tx.$queryRaw<
               Array<{
@@ -336,6 +347,9 @@ export async function placeGuestOrder(
                 );
               }
               isOnRequest = true;
+              physicalQuantity = lockedInv.quantity;
+              previousReserved = lockedInv.reservedQuantity;
+              newReserved = lockedInv.reservedQuantity;
             } else if (availableUnits > 0) {
               throw new CheckoutOrderError(
                 "INSUFFICIENT_STOCK",
@@ -393,6 +407,9 @@ export async function placeGuestOrder(
             lineTotalSantim,
             lineSavingsSantim,
             isOnRequest,
+            physicalQuantity,
+            previousReserved,
+            newReserved,
           });
         }
 
@@ -442,6 +459,7 @@ export async function placeGuestOrder(
             status: OrderStatus.PENDING_CONFIRMATION,
             paymentStatus: PaymentStatus.UNPAID,
             paymentMethod: PaymentMethod.PAY_LATER,
+            lastTelegramStatusNotified: OrderStatus.PENDING_CONFIRMATION,
             items: {
               create: preparedLines.map((line) => ({
                 productId: line.productId,
@@ -459,9 +477,36 @@ export async function placeGuestOrder(
                 isOnRequest: line.isOnRequest,
               })),
             },
+            statusHistory: {
+              create: {
+                fromStatus: null,
+                toStatus: OrderStatus.PENDING_CONFIRMATION,
+                changedByName: "Guest Checkout",
+                note: "Order placed via website checkout.",
+              },
+            },
           },
           select: ORDER_CONFIRMATION_SELECT,
         });
+
+        const movementRows = preparedLines
+          .filter((line) => !line.isOnRequest)
+          .map((line) => ({
+            productId: line.productId,
+            orderId: inserted.id,
+            actorName: "System (Checkout)",
+            movementType: StockMovementType.ORDER_RESERVED,
+            quantityChanged: 0,
+            previousQuantity: line.physicalQuantity,
+            newQuantity: line.physicalQuantity,
+            previousReserved: line.previousReserved,
+            newReserved: line.newReserved,
+            reason: `Reserved ${line.quantity} unit${line.quantity === 1 ? "" : "s"} for order #${orderNumber}`,
+          }));
+
+        if (movementRows.length > 0) {
+          await tx.stockMovement.createMany({ data: movementRows });
+        }
 
         return { record: inserted, replay: false as const };
       },

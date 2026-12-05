@@ -82,7 +82,14 @@ export interface PublicOrderConfirmation {
   deliveryFeeConfirmed: boolean;
   total: string;
   currency: string;
-  status: "PENDING_CONFIRMATION" | "CONFIRMED" | "CANCELLED" | "COMPLETED";
+  status:
+    | "PENDING_CONFIRMATION"
+    | "CONFIRMED"
+    | "PROCESSING"
+    | "READY_FOR_PICKUP"
+    | "OUT_FOR_DELIVERY"
+    | "COMPLETED"
+    | "CANCELLED";
   paymentStatus: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "REFUNDED";
   paymentMethod: "PAY_LATER" | "CHAPA";
   createdAt: string;

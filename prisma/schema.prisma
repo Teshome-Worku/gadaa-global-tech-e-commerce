@@ -26,8 +26,27 @@ enum FulfillmentMethod {
 enum OrderStatus {
   PENDING_CONFIRMATION
   CONFIRMED
-  CANCELLED
+  PROCESSING
+  READY_FOR_PICKUP
+  OUT_FOR_DELIVERY
   COMPLETED
+  CANCELLED
+}
+
+enum StaffRole {
+  ADMIN
+  STAFF
+}
+
+enum StockMovementType {
+  ORDER_RESERVED
+  ORDER_FULFILLED
+  ORDER_CANCELLED_RELEASE
+  RESTOCK
+  DAMAGED
+  CORRECTION
+  RETURNED
+  OTHER
 }
 
 enum PaymentStatus {
@@ -101,11 +120,12 @@ model Product {
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 
-  category   Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  brand      Brand          @relation(fields: [brandId], references: [id], onDelete: Restrict)
-  images     ProductImage[]
-  inventory  Inventory?
-  orderItems OrderItem[]
+  category       Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand          Brand           @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  images         ProductImage[]
+  inventory      Inventory?
+  orderItems     OrderItem[]
+  stockMovements StockMovement[]
 
   @@index([status, categoryId])
   @@index([status, brandId])
@@ -134,12 +154,14 @@ model Inventory {
   productId          String   @unique
   quantity           Int      @default(0)
   reservedQuantity   Int      @default(0)
+  lowStockThreshold  Int      @default(3)
   availableOnRequest Boolean  @default(false)
   updatedAt          DateTime @updatedAt
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@index([quantity, availableOnRequest])
+  @@index([lowStockThreshold])
 }
 
 model Order {
@@ -171,14 +193,20 @@ model Order {
   telegramNotifiedAt         DateTime?
   telegramLastError          String?
   telegramRetryCount         Int                        @default(0)
+  lastTelegramStatusNotified OrderStatus?
+  inventoryReleasedAt        DateTime?
+  inventoryDeductedAt        DateTime?
   createdAt                  DateTime                   @default(now())
   updatedAt                  DateTime                   @updatedAt
 
-  items OrderItem[]
+  items          OrderItem[]
+  statusHistory  OrderStatusHistory[]
+  stockMovements StockMovement[]
 
   @@index([status, createdAt])
   @@index([paymentStatus, createdAt])
   @@index([telegramNotificationStatus, createdAt])
+  @@index([createdAt])
 }
 
 model OrderItem {
@@ -201,4 +229,79 @@ model OrderItem {
 
   @@index([orderId])
   @@index([productId])
+}
+
+model StaffUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  role         StaffRole @default(STAFF)
+  passwordHash String
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sessions       StaffSession[]
+  statusChanges  OrderStatusHistory[]
+  stockMovements StockMovement[]
+
+  @@index([role, isActive])
+}
+
+model StaffSession {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  userAgent String?
+  createdAt DateTime  @default(now())
+
+  user StaffUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model OrderStatusHistory {
+  id            String       @id @default(cuid())
+  orderId       String
+  fromStatus    OrderStatus?
+  toStatus      OrderStatus
+  paymentNote   String?
+  note          String?
+  changedById   String?
+  changedByName String
+  createdAt     DateTime     @default(now())
+
+  order     Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  changedBy StaffUser? @relation(fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+  @@index([changedById])
+}
+
+model StockMovement {
+  id                String            @id @default(cuid())
+  productId         String?
+  orderId           String?
+  staffUserId       String?
+  actorName         String
+  movementType      StockMovementType
+  quantityChanged   Int
+  previousQuantity  Int
+  newQuantity       Int
+  previousReserved  Int               @default(0)
+  newReserved       Int               @default(0)
+  reason            String
+  createdAt         DateTime          @default(now())
+
+  product   Product?   @relation(fields: [productId], references: [id], onDelete: SetNull)
+  order     Order?     @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  staffUser StaffUser? @relation(fields: [staffUserId], references: [id], onDelete: SetNull)
+
+  @@index([productId, createdAt])
+  @@index([orderId])
+  @@index([movementType, createdAt])
+  @@index([createdAt])
 }

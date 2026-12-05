@@ -28,6 +28,12 @@ function formatOrderStatusLabel(status: PublicOrderConfirmation["status"]): stri
       return "Pending Confirmation";
     case "CONFIRMED":
       return "Confirmed";
+    case "PROCESSING":
+      return "Processing";
+    case "READY_FOR_PICKUP":
+      return "Ready for Pickup";
+    case "OUT_FOR_DELIVERY":
+      return "Out for Delivery";
     case "CANCELLED":
       return "Cancelled";
     case "COMPLETED":

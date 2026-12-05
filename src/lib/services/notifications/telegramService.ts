@@ -199,3 +199,95 @@ export async function sendOrderTelegramNotification(
     };
   }
 }
+
+export interface TelegramOrderStatusUpdatePayload {
+  orderNumber: string;
+  fromStatus: string;
+  toStatus: string;
+  customerName: string;
+  customerPhone: string;
+  fulfillmentMethod: "STORE_PICKUP" | "DELIVERY";
+  total: string;
+  updatedByName: string;
+  note?: string | null;
+}
+
+export async function sendOrderStatusUpdateTelegramNotification(
+  payload: TelegramOrderStatusUpdatePayload
+): Promise<TelegramSendResult> {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
+
+  if (!botToken || !chatId) {
+    return {
+      ok: false,
+      status: "SKIPPED_UNCONFIGURED",
+      error: "TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not configured.",
+    };
+  }
+
+  const lines = [
+    "<b>ORDER STATUS UPDATED — GADAA GLOBAL TECHNOLOGIES</b>",
+    `<b>Order:</b> #${escapeHtml(payload.orderNumber)}`,
+    `<b>Status:</b> ${escapeHtml(payload.fromStatus)} → <b>${escapeHtml(payload.toStatus)}</b>`,
+    `<b>Updated By:</b> ${escapeHtml(payload.updatedByName)}`,
+    `<b>Customer:</b> ${escapeHtml(payload.customerName)} (${escapeHtml(payload.customerPhone)})`,
+    `<b>Fulfillment:</b> ${
+      payload.fulfillmentMethod === "STORE_PICKUP" ? "Store Pickup" : "Delivery"
+    }`,
+    `<b>Total:</b> ${formatEtbExact(payload.total)}`,
+  ];
+
+  if (payload.note) {
+    lines.push(`<b>Note:</b> ${escapeHtml(payload.note)}`);
+  }
+
+  const endpoint = `https://api.telegram.org/bot${botToken}/sendMessage`;
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: lines.join("\n"),
+        parse_mode: "HTML",
+        disable_web_page_preview: true,
+      }),
+      signal: AbortSignal.timeout(8000),
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      const errBody = await response.text().catch(() => "");
+      return {
+        ok: false,
+        status: "FAILED",
+        error: `Telegram API HTTP ${response.status}: ${errBody.slice(0, 200)}`,
+      };
+    }
+
+    const json = (await response.json().catch(() => null)) as {
+      ok?: boolean;
+      description?: string;
+    } | null;
+
+    if (!json?.ok) {
+      return {
+        ok: false,
+        status: "FAILED",
+        error: json?.description ?? "Telegram API returned ok=false.",
+      };
+    }
+
+    return { ok: true, status: "SENT" };
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Unknown Telegram transport error.";
+    return {
+      ok: false,
+      status: "FAILED",
+      error: message.slice(0, 300),
+    };
+  }
+}
