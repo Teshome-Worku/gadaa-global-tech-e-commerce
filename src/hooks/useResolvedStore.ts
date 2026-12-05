@@ -43,6 +43,7 @@ export function useResolvedStore(options?: UseResolvedStoreOptions) {
 
   const [resolved, setResolved] = useState<ResolvedStoreResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [stickyNotices, setStickyNotices] = useState<string[]>([]);
   const [refreshNonce, setRefreshNonce] = useState(0);
@@ -85,6 +86,8 @@ export function useResolvedStore(options?: UseResolvedStoreOptions) {
     const timer = window.setTimeout(async () => {
       if (!hasResolvedOnceRef.current) {
         setLoading(true);
+      } else {
+        setRefreshing(true);
       }
       setError(null);
 
@@ -138,6 +141,7 @@ export function useResolvedStore(options?: UseResolvedStoreOptions) {
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
+          setRefreshing(false);
         }
       }
     }, delayMs);
@@ -236,6 +240,7 @@ export function useResolvedStore(options?: UseResolvedStoreOptions) {
   return {
     hydrated,
     loading: !hydrated || loading,
+    refreshing,
     error,
     data: projectedData,
     notices: stickyNotices,

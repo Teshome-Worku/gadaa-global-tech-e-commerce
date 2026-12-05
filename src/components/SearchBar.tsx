@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search, X } from "lucide-react";
 import { formatEtb, type CatalogProduct } from "@/lib/types/catalog";
+import { CircularSpinner } from "@/components/ui/LoadingIndicators";
 
 interface SearchBarProps {
   placeholder?: string;
@@ -18,6 +19,7 @@ export function SearchBar({
 }: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
   const [matches, setMatches] = useState<CatalogProduct[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -27,9 +29,11 @@ export function SearchBar({
   useEffect(() => {
     if (trimmed.length < 2) {
       setMatches([]);
+      setSearching(false);
       return;
     }
 
+    setSearching(true);
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
@@ -43,6 +47,10 @@ export function SearchBar({
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
           setMatches([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setSearching(false);
         }
       }
     }, 160);
@@ -98,10 +106,17 @@ export function SearchBar({
             if (e.key === "Escape") setOpen(false);
           }}
           placeholder={placeholder}
-          className={`w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-9 pr-9 ${
+          className={`w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-9 ${
+            searching ? "pr-16" : "pr-9"
+          } ${
             compact ? "py-2 text-body-sm" : "py-2.5 text-body-md"
           } font-body text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change`}
         />
+        {searching && (
+          <span className="absolute right-9 text-light-secondary pointer-events-none inline-flex items-center">
+            <CircularSpinner size="xs" label="Searching catalog" />
+          </span>
+        )}
         {query && (
           <button
             type="button"
@@ -123,7 +138,20 @@ export function SearchBar({
           aria-label="Search suggestions"
           className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded border border-light-outline-variant bg-light-surface-container-lowest shadow-card overflow-hidden"
         >
-          {matches.length > 0 ? (
+          {searching && matches.length === 0 ? (
+            <div className="divide-y divide-light-surface-container animate-pulse" aria-busy="true">
+              {Array.from({ length: 3 }).map((_, idx) => (
+                <div key={idx} className="flex items-center gap-3 px-3 py-2.5">
+                  <div className="w-11 h-11 rounded-sm bg-light-surface-container shrink-0" />
+                  <div className="flex-1 flex flex-col gap-1.5">
+                    <div className="h-3.5 w-3/4 rounded bg-light-surface-container" />
+                    <div className="h-3 w-1/2 rounded bg-light-surface-container-low" />
+                  </div>
+                  <div className="h-4 w-16 rounded bg-light-surface-container shrink-0" />
+                </div>
+              ))}
+            </div>
+          ) : matches.length > 0 ? (
             <div className="divide-y divide-light-surface-container">
               {matches.map((product) => (
                 <Link

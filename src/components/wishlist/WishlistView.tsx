@@ -17,6 +17,7 @@ import { useStore } from "@/context/StoreContext";
 import { useResolvedStore } from "@/hooks/useResolvedStore";
 import { formatEtbExact } from "@/lib/money";
 import { StoreProductImage } from "@/components/StoreProductImage";
+import { WishlistContentSkeleton } from "@/components/skeletons/StoreSkeletons";
 
 export function WishlistView() {
   const {
@@ -27,7 +28,7 @@ export function WishlistView() {
     showToast,
   } = useStore();
 
-  const { loading, error, data, refresh } = useResolvedStore({
+  const { loading, refreshing, error, data, refresh } = useResolvedStore({
     includeCart: false,
     includeWishlist: true,
   });
@@ -130,6 +131,22 @@ export function WishlistView() {
             <span>Continue Shopping</span>
           </Link>
 
+          {hasItems && (
+            <button
+              type="button"
+              onClick={refresh}
+              disabled={refreshing}
+              aria-label="Refresh wishlist availability"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-secondary hover:border-light-secondary font-label text-label-md transition-colors disabled:opacity-60"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
+                aria-hidden="true"
+              />
+              <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
+            </button>
+          )}
+
           {availableItems.length > 0 && (
             <button
               type="button"
@@ -201,16 +218,7 @@ export function WishlistView() {
       )}
 
       {/* Loading Skeleton */}
-      {loading && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-80 rounded border border-light-outline-variant bg-light-surface-container-lowest animate-pulse"
-            />
-          ))}
-        </div>
-      )}
+      {loading && <WishlistContentSkeleton />}
 
       {/* Empty Wishlist State */}
       {!loading && !hasItems && (

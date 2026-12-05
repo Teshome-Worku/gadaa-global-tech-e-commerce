@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   Check,
   Heart,
+  Loader2,
   MapPin,
   MessageCircle,
   Phone,
@@ -33,6 +34,7 @@ export function ProductPurchaseActions({
     useStore();
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
+  const [buyingNow, setBuyingNow] = useState(false);
 
   const maxOrderQuantity = getMaxOrderQuantity(product);
   const isOutOfStock = maxOrderQuantity <= 0;
@@ -44,6 +46,7 @@ export function ProductPurchaseActions({
   useEffect(() => {
     setQuantity(1);
     setJustAdded(false);
+    setBuyingNow(false);
   }, [product.id]);
 
   useEffect(() => {
@@ -70,7 +73,8 @@ export function ProductPurchaseActions({
   };
 
   const handleBuyNow = () => {
-    if (isOutOfStock) return;
+    if (isOutOfStock || buyingNow) return;
+    setBuyingNow(true);
     if (inCartQty === 0) {
       addToCart(product.id, product.shortName, quantity, {
         maxQuantity: maxOrderQuantity,
@@ -158,11 +162,20 @@ export function ProductPurchaseActions({
         <button
           type="button"
           onClick={handleBuyNow}
-          disabled={isOutOfStock}
+          disabled={isOutOfStock || buyingNow}
           className="sm:col-span-4 h-11 px-4 rounded bg-light-primary hover:bg-light-primary-container disabled:bg-light-surface-container disabled:text-light-outline disabled:border disabled:border-light-outline-variant disabled:cursor-not-allowed text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change"
         >
-          <Zap className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Buy Now</span>
+          {buyingNow ? (
+            <>
+              <Loader2 className="w-4 h-4 shrink-0 animate-spin" aria-hidden="true" />
+              <span>Opening Cart...</span>
+            </>
+          ) : (
+            <>
+              <Zap className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Buy Now</span>
+            </>
+          )}
         </button>
 
         <button

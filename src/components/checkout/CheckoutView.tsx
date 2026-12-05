@@ -31,6 +31,8 @@ import {
   type FulfillmentMethodInput,
 } from "@/lib/validation/checkout";
 import { StoreProductImage } from "@/components/StoreProductImage";
+import { CheckoutContentSkeleton } from "@/components/skeletons/StoreSkeletons";
+import { CircularSpinner } from "@/components/ui/LoadingIndicators";
 
 type FieldName =
   | "customerName"
@@ -58,6 +60,7 @@ export function CheckoutView() {
   const { consumeOrderedCartItems } = useStore();
   const {
     loading,
+    refreshing,
     error: resolveError,
     data,
     notices,
@@ -404,14 +407,27 @@ export function CheckoutView() {
       )}
 
       {/* Loading Skeleton */}
-      {(loading || redirecting) && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 flex flex-col gap-4">
-            <div className="h-56 rounded border border-light-outline-variant bg-light-surface-container-lowest animate-pulse" />
-            <div className="h-44 rounded border border-light-outline-variant bg-light-surface-container-lowest animate-pulse" />
+      {loading && !redirecting && <CheckoutContentSkeleton />}
+
+      {/* Redirecting Circular Loader */}
+      {redirecting && (
+        <section
+          role="status"
+          aria-live="polite"
+          className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-10 md:p-14 flex flex-col items-center justify-center text-center gap-4"
+        >
+          <div className="w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-secondary">
+            <CircularSpinner size="md" label="Loading order confirmation" />
           </div>
-          <div className="lg:col-span-5 h-80 rounded border border-light-outline-variant bg-light-surface-container-lowest animate-pulse" />
-        </div>
+          <div className="flex flex-col gap-1">
+            <h2 className="font-headline text-title-lg text-light-on-surface">
+              Order Placed — Preparing Confirmation
+            </h2>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              Taking you to your order confirmation details...
+            </p>
+          </div>
+        </section>
       )}
 
       {/* Empty Cart / No Available Items Gate */}
@@ -1165,11 +1181,15 @@ export function CheckoutView() {
               <button
                 type="button"
                 onClick={refresh}
+                disabled={refreshing}
                 aria-label="Refresh prices and stock"
-                className="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary hover:underline"
+                className="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary hover:underline disabled:opacity-60"
               >
-                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Refresh</span>
+                <RefreshCw
+                  className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
+                  aria-hidden="true"
+                />
+                <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
               </button>
             </div>
 

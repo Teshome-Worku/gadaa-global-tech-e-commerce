@@ -22,6 +22,7 @@ import { formatEtbExact } from "@/lib/money";
 import { STORE_INFO } from "@/lib/types/catalog";
 import { StoreProductImage } from "@/components/StoreProductImage";
 import { QuantitySelector } from "@/components/product/QuantitySelector";
+import { CartContentSkeleton } from "@/components/skeletons/StoreSkeletons";
 
 export function CartView() {
   const {
@@ -35,6 +36,7 @@ export function CartView() {
 
   const {
     loading,
+    refreshing,
     error,
     data,
     notices,
@@ -202,19 +204,7 @@ export function CartView() {
       )}
 
       {/* Loading Skeleton */}
-      {loading && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-8 flex flex-col gap-4">
-            {Array.from({ length: 2 }).map((_, i) => (
-              <div
-                key={i}
-                className="h-36 rounded border border-light-outline-variant bg-light-surface-container-lowest animate-pulse"
-              />
-            ))}
-          </div>
-          <div className="lg:col-span-4 h-72 rounded border border-light-outline-variant bg-light-surface-container-lowest animate-pulse" />
-        </div>
-      )}
+      {loading && <CartContentSkeleton />}
 
       {/* Empty Cart State */}
       {!loading && !hasItems && (
@@ -401,7 +391,6 @@ export function CartView() {
                           <>
                             <QuantitySelector
                               compact
-                              allowZeroRemove
                               label={`Quantity for ${product.shortName}`}
                               quantity={line.quantity}
                               min={1}
@@ -487,11 +476,15 @@ export function CartView() {
               <button
                 type="button"
                 onClick={refresh}
+                disabled={refreshing}
                 aria-label="Refresh stock and prices"
-                className="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary hover:underline"
+                className="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary hover:underline disabled:opacity-60"
               >
-                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Refresh</span>
+                <RefreshCw
+                  className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
+                  aria-hidden="true"
+                />
+                <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
               </button>
             </div>
 

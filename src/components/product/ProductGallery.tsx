@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { CircularSpinner } from "@/components/ui/LoadingIndicators";
 
 interface ProductGalleryProps {
   productName: string;
@@ -32,6 +33,7 @@ export function ProductGallery({
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [stageLoading, setStageLoading] = useState(false);
 
   const safeIndex = activeIndex < images.length ? activeIndex : 0;
   const activeImage = images[safeIndex];
@@ -39,11 +41,13 @@ export function ProductGallery({
 
   const showPrev = useCallback(() => {
     if (!hasMultiple) return;
+    setStageLoading(true);
     setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
   }, [hasMultiple, images.length]);
 
   const showNext = useCallback(() => {
     if (!hasMultiple) return;
+    setStageLoading(true);
     setActiveIndex((prev) => (prev + 1) % images.length);
   }, [hasMultiple, images.length]);
 
@@ -81,8 +85,15 @@ export function ProductGallery({
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 48vw"
+            onLoad={() => setStageLoading(false)}
+            onError={() => setStageLoading(false)}
             className="object-contain p-4 sm:p-6 transition-opacity duration-surface-enter ease-surface-enter"
           />
+          {stageLoading && (
+            <span className="absolute inset-0 bg-light-surface-container-lowest/60 flex items-center justify-center pointer-events-none">
+              <CircularSpinner size="md" label="Loading product image" />
+            </span>
+          )}
         </button>
 
         {/* Image Count Pill */}
@@ -139,7 +150,12 @@ export function ProductGallery({
               <button
                 key={img.src}
                 type="button"
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => {
+                  if (idx !== safeIndex) {
+                    setStageLoading(true);
+                    setActiveIndex(idx);
+                  }
+                }}
                 aria-label={`View image ${idx + 1} of ${images.length}`}
                 aria-pressed={isSelected}
                 className={`relative w-20 h-16 sm:w-24 sm:h-[72px] shrink-0 rounded-sm bg-light-surface-container-lowest overflow-hidden border transition-all duration-state-change ${
