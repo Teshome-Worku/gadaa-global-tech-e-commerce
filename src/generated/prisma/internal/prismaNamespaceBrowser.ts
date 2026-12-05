@@ -55,7 +55,9 @@ export const ModelName = {
   Brand: 'Brand',
   Product: 'Product',
   ProductImage: 'ProductImage',
-  Inventory: 'Inventory'
+  Inventory: 'Inventory',
+  Order: 'Order',
+  OrderItem: 'OrderItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -154,6 +156,61 @@ export const InventoryScalarFieldEnum = {
 } as const
 
 export type InventoryScalarFieldEnum = (typeof InventoryScalarFieldEnum)[keyof typeof InventoryScalarFieldEnum]
+
+
+export const OrderScalarFieldEnum = {
+  id: 'id',
+  orderNumber: 'orderNumber',
+  confirmationToken: 'confirmationToken',
+  idempotencyKey: 'idempotencyKey',
+  customerName: 'customerName',
+  customerPhone: 'customerPhone',
+  customerEmail: 'customerEmail',
+  fulfillmentMethod: 'fulfillmentMethod',
+  deliveryCity: 'deliveryCity',
+  deliveryArea: 'deliveryArea',
+  deliveryDirections: 'deliveryDirections',
+  deliveryAddress: 'deliveryAddress',
+  customerNote: 'customerNote',
+  subtotal: 'subtotal',
+  discountTotal: 'discountTotal',
+  deliveryFee: 'deliveryFee',
+  deliveryFeeConfirmed: 'deliveryFeeConfirmed',
+  total: 'total',
+  currency: 'currency',
+  status: 'status',
+  paymentStatus: 'paymentStatus',
+  paymentMethod: 'paymentMethod',
+  paymentProvider: 'paymentProvider',
+  paymentReference: 'paymentReference',
+  telegramNotificationStatus: 'telegramNotificationStatus',
+  telegramNotifiedAt: 'telegramNotifiedAt',
+  telegramLastError: 'telegramLastError',
+  telegramRetryCount: 'telegramRetryCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const OrderItemScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  productId: 'productId',
+  productName: 'productName',
+  productSku: 'productSku',
+  productSlug: 'productSlug',
+  productImage: 'productImage',
+  unitPrice: 'unitPrice',
+  originalUnitPrice: 'originalUnitPrice',
+  quantity: 'quantity',
+  lineTotal: 'lineTotal',
+  isOnRequest: 'isOnRequest',
+  createdAt: 'createdAt'
+} as const
+
+export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
 
 
 export const SortOrder = {

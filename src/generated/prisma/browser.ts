@@ -42,3 +42,13 @@ export type ProductImage = Prisma.ProductImageModel
  * 
  */
 export type Inventory = Prisma.InventoryModel
+/**
+ * Model Order
+ * 
+ */
+export type Order = Prisma.OrderModel
+/**
+ * Model OrderItem
+ * 
+ */
+export type OrderItem = Prisma.OrderItemModel

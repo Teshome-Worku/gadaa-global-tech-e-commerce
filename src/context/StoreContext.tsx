@@ -53,6 +53,9 @@ interface StoreContextValue {
   ) => void;
   removeFromCart: (productId: string, productName?: string) => void;
   clearCart: (silent?: boolean) => void;
+  consumeOrderedCartItems: (
+    orderedItems: Array<{ productId: string; quantity: number }>
+  ) => void;
   syncResolvedCartQuantities: (
     updates: Array<{ productId: string; quantity: number }>
   ) => void;
@@ -379,6 +382,38 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [commitCart, showToast]
   );
 
+  const consumeOrderedCartItems = useCallback(
+    (orderedItems: Array<{ productId: string; quantity: number }>) => {
+      if (orderedItems.length === 0 || cartRef.current.length === 0) return;
+      const orderedQtyById = new Map<string, number>();
+      for (const item of orderedItems) {
+        const prevQty = orderedQtyById.get(item.productId) ?? 0;
+        orderedQtyById.set(item.productId, prevQty + Math.max(0, item.quantity));
+      }
+
+      const next: CartItemInput[] = [];
+      let changed = false;
+
+      for (const line of cartRef.current) {
+        const consumed = orderedQtyById.get(line.productId);
+        if (typeof consumed !== "number" || consumed <= 0) {
+          next.push(line);
+          continue;
+        }
+        changed = true;
+        const remaining = line.quantity - consumed;
+        if (remaining > 0) {
+          next.push({ productId: line.productId, quantity: remaining });
+        }
+      }
+
+      if (changed) {
+        commitCart(next);
+      }
+    },
+    [commitCart]
+  );
+
   const syncResolvedCartQuantities = useCallback(
     (updates: Array<{ productId: string; quantity: number }>) => {
       if (updates.length === 0) return;
@@ -468,6 +503,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       updateCartQuantity,
       removeFromCart,
       clearCart,
+      consumeOrderedCartItems,
       syncResolvedCartQuantities,
       toggleWishlist,
       removeFromWishlist,
@@ -487,6 +523,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       updateCartQuantity,
       removeFromCart,
       clearCart,
+      consumeOrderedCartItems,
       syncResolvedCartQuantities,
       toggleWishlist,
       removeFromWishlist,

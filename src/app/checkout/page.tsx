@@ -3,12 +3,12 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { ToastNotification } from "@/components/ToastNotification";
-import { CheckoutPrepView } from "@/components/checkout/CheckoutPrepView";
+import { CheckoutView } from "@/components/checkout/CheckoutView";
 
 export const metadata: Metadata = {
-  title: "Checkout Preview | Gadaa Global Technologies",
+  title: "Checkout | Gadaa Global Technologies",
   description:
-    "Review your database-verified shopping cart items ahead of Phase 5 checkout and payment integration.",
+    "Complete your guest order with Bole showroom pickup or Addis Ababa delivery and Pay Later confirmation at Gadaa Global Technologies.",
 };
 
 export default function CheckoutPage() {
@@ -16,7 +16,7 @@ export default function CheckoutPage() {
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       <Header />
       <main className="flex-1">
-        <CheckoutPrepView />
+        <CheckoutView />
       </main>
       <Footer />
       <MobileBottomNav />

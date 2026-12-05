@@ -28,6 +28,16 @@ export function fromSantim(santim: number): number {
   return Math.round(santim) / 100;
 }
 
+export function santimToDecimalString(santim: number): string {
+  if (!Number.isFinite(santim)) return "0.00";
+  const rounded = Math.round(santim);
+  const sign = rounded < 0 ? "-" : "";
+  const abs = Math.abs(rounded);
+  const whole = Math.floor(abs / 100);
+  const frac = abs % 100;
+  return `${sign}${whole}.${String(frac).padStart(2, "0")}`;
+}
+
 export function multiplyPriceSantim(
   unitPrice: number | string,
   quantity: number
