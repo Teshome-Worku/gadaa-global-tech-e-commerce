@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { CatalogCategorySlug, CatalogProduct } from "@/data/products";
+import type { CatalogCategorySlug, CatalogProduct } from "@/lib/types/catalog";
 import { ProductCard } from "@/components/ProductCard";
 
 interface RecommendedProductsProps {

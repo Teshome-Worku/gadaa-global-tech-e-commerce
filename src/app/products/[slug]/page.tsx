@@ -10,32 +10,39 @@ import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductPurchaseActions } from "@/components/product/ProductPurchaseActions";
 import { ProductTabs } from "@/components/product/ProductTabs";
 import { RecommendedProducts } from "@/components/product/RecommendedProducts";
-import { ALL_PRODUCTS, formatEtb } from "@/data/products";
-import { getRecommendedProducts } from "@/lib/productRecommendations";
+import { formatEtb } from "@/lib/types/catalog";
+import {
+  getProductDetailWithRecommendations,
+  getProductSlugsForStaticParams,
+} from "@/lib/services/products/productService";
+
+export const revalidate = 60;
+export const dynamicParams = true;
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return ALL_PRODUCTS.map((product) => ({
-    slug: product.slug,
-  }));
+export async function generateStaticParams() {
+  const slugs = await getProductSlugsForStaticParams();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = ALL_PRODUCTS.find((p) => p.slug === slug);
+  const detail = await getProductDetailWithRecommendations(slug);
 
-  if (!product) {
+  if (!detail) {
     return {
       title: "Product Not Found | Gadaa Global Technologies",
       description:
         "The requested product could not be found in the Gadaa Global Technologies catalog.",
     };
   }
+
+  const { product } = detail;
 
   return {
     title: `${product.name} | Gadaa Global Technologies`,
@@ -47,13 +54,13 @@ export async function generateMetadata({
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = ALL_PRODUCTS.find((p) => p.slug === slug);
+  const detail = await getProductDetailWithRecommendations(slug);
 
-  if (!product) {
+  if (!detail) {
     notFound();
   }
 
-  const recommended = getRecommendedProducts(product, ALL_PRODUCTS, 4);
+  const { product, recommended } = detail;
 
   const hasDiscount =
     typeof product.originalPrice === "number" &&

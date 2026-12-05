@@ -1,9 +1,8 @@
 import {
-  ALL_PRODUCTS,
   STORE_INFO,
   formatEtb,
   type ProductAvailability,
-} from "./products";
+} from "@/lib/types/catalog";
 
 export type CategorySlug =
   | "smartphones"
@@ -103,7 +102,7 @@ export const CATEGORIES: CategoryInfo[] = [
   },
 ];
 
-const HOMEPAGE_PRODUCT_IDS = [
+export const HOMEPAGE_PRODUCT_IDS = [
   "ggt-sm-01",
   "ggt-lp-01",
   "ggt-sm-02",
@@ -118,38 +117,3 @@ const HOMEPAGE_PRODUCT_IDS = [
   "ggt-ac-03",
   "ggt-ac-04",
 ];
-
-function mapCategoryToHome(cat: string): CategorySlug {
-  if (cat === "laptops" || cat === "desktop-computers") {
-    return "computers-laptops";
-  }
-  return cat as CategorySlug;
-}
-
-export const PRODUCTS: Product[] = HOMEPAGE_PRODUCT_IDS.map((id) => {
-  const found = ALL_PRODUCTS.find((p) => p.id === id);
-  if (!found) {
-    throw new Error(`Missing homepage product: ${id}`);
-  }
-  const homeCategory = mapCategoryToHome(found.category);
-  const categoryInfo = CATEGORIES.find((c) => c.slug === homeCategory);
-  return {
-    id: found.id,
-    sku: found.sku,
-    slug: found.slug,
-    name: found.name,
-    shortName: found.shortName,
-    brand: found.brand,
-    category: homeCategory,
-    categoryLabel: categoryInfo?.name ?? found.categoryLabel,
-    priceEtb: found.price,
-    specs: found.shortSpecifications,
-    status:
-      found.availability === "Out of Stock"
-        ? "Available on Request"
-        : found.availability,
-    image: found.image,
-    imageAlt: found.imageAlt,
-    isPopular: found.isPopular,
-  };
-});

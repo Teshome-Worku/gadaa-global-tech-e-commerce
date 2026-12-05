@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProductCondition {
+  BRAND_NEW
+  REFURBISHED
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  shortName   String
+  description String?
+  image       String?
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+
+  @@index([sortOrder])
+}
+
+model Brand {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  logo        String?
+  description String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+}
+
+model Product {
+  id               String           @id @default(cuid())
+  sku              String           @unique
+  slug             String           @unique
+  name             String
+  shortName        String
+  description      String
+  shortDescription String
+  price            Decimal          @db.Decimal(12, 2)
+  originalPrice    Decimal?         @db.Decimal(12, 2)
+  currency         String           @default("ETB")
+  condition        ProductCondition @default(BRAND_NEW)
+  status           ProductStatus    @default(DRAFT)
+  specifications   Json             @default("{}")
+  tags             String[]         @default([])
+  imageFit         String           @default("cover")
+  featured         Boolean          @default(false)
+  isPopular        Boolean          @default(false)
+  isHomeShowcase   Boolean          @default(false)
+  releaseOrder     Int              @default(0)
+  categoryId       String
+  brandId          String
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  category  Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand     Brand          @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  images    ProductImage[]
+  inventory Inventory?
+
+  @@index([status, categoryId])
+  @@index([status, brandId])
+  @@index([status, price])
+  @@index([status, featured])
+  @@index([status, releaseOrder])
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  imageUrl  String
+  altText   String
+  sortOrder Int      @default(0)
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, imageUrl])
+  @@index([productId, sortOrder])
+}
+
+model Inventory {
+  id                 String   @id @default(cuid())
+  productId          String   @unique
+  quantity           Int      @default(0)
+  reservedQuantity   Int      @default(0)
+  availableOnRequest Boolean  @default(false)
+  updatedAt          DateTime @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([quantity, availableOnRequest])
+}

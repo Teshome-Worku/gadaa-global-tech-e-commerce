@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ChevronRight } from "lucide-react";
-import type { CatalogCategorySlug } from "@/data/products";
+import type { CatalogCategorySlug } from "@/lib/types/catalog";
 
 interface ProductBreadcrumbsProps {
   category: CatalogCategorySlug;

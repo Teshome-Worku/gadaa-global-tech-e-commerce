@@ -15,7 +15,7 @@ import {
   type CatalogProduct,
   type ProductSpecifications,
   STORE_INFO,
-} from "@/data/products";
+} from "@/lib/types/catalog";
 
 interface ProductTabsProps {
   product: CatalogProduct;

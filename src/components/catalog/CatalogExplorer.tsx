@@ -4,7 +4,11 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ChevronRight, Home, Info } from "lucide-react";
-import { ALL_PRODUCTS, STORE_INFO } from "@/data/products";
+import {
+  STORE_INFO,
+  type CatalogCategoryMeta,
+  type CatalogProduct,
+} from "@/lib/types/catalog";
 import {
   INITIAL_FILTER_STATE,
   buildActiveFilterChips,
@@ -26,7 +30,17 @@ import { MobileFilterDrawer } from "./MobileFilterDrawer";
 
 const PAGE_SIZE = 12;
 
-export function CatalogExplorer() {
+interface CatalogExplorerProps {
+  initialProducts: CatalogProduct[];
+  categories: CatalogCategoryMeta[];
+  brands: string[];
+}
+
+export function CatalogExplorer({
+  initialProducts,
+  categories,
+  brands,
+}: CatalogExplorerProps) {
   const searchParams = useSearchParams();
   const urlCategory = searchParams.get("category");
   const urlQuery = searchParams.get("q");
@@ -57,9 +71,9 @@ export function CatalogExplorer() {
   }, [urlCategory, urlQuery]);
 
   const filteredAndSorted = useMemo(() => {
-    const filtered = filterProducts(ALL_PRODUCTS, filters);
+    const filtered = filterProducts(initialProducts, filters);
     return sortProducts(filtered, sortBy);
-  }, [filters, sortBy]);
+  }, [initialProducts, filters, sortBy]);
 
   const totalMatching = filteredAndSorted.length;
   const totalPages = Math.max(1, Math.ceil(totalMatching / PAGE_SIZE));
@@ -127,7 +141,7 @@ export function CatalogExplorer() {
                 All Products
               </h1>
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm text-light-primary tabular-nums">
-                {totalMatching} / {ALL_PRODUCTS.length} matching sample items
+                {totalMatching} / {initialProducts.length} matching sample items
               </span>
             </div>
             <p className="font-body text-body-md text-light-on-surface-variant">
@@ -165,6 +179,9 @@ export function CatalogExplorer() {
           className="hidden lg:block w-[272px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4"
         >
           <ProductFilters
+            products={initialProducts}
+            categories={categories}
+            brands={brands}
             filters={filters}
             activeFilterCount={activeChips.length}
             onChange={updateFilters}
@@ -229,6 +246,9 @@ export function CatalogExplorer() {
       <MobileFilterDrawer
         open={mobileFiltersOpen}
         onClose={() => setMobileFiltersOpen(false)}
+        products={initialProducts}
+        categories={categories}
+        brands={brands}
         filters={filters}
         activeFilterCount={activeChips.length}
         matchingCount={totalMatching}

@@ -9,7 +9,8 @@ import {
   ShieldCheck,
   Store,
 } from "lucide-react";
-import { CATEGORIES, PRODUCTS, STORE_INFO } from "@/data/catalog";
+import { STORE_INFO } from "@/lib/types/catalog";
+import { getHomepageData } from "@/lib/services/products/productService";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
@@ -18,8 +19,11 @@ import { ProductCard } from "@/components/ProductCard";
 import { HomeShowcaseSection } from "@/components/HomeShowcaseSection";
 import { ToastNotification } from "@/components/ToastNotification";
 
-export default function HomePage() {
-  const popularProducts = PRODUCTS.filter((p) => p.isPopular);
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const { categories, popularProducts, showcaseProducts } =
+    await getHomepageData();
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
@@ -103,7 +107,7 @@ export default function HomePage() {
                     Hardware Departments
                   </dt>
                   <dd className="font-mono text-title-lg text-light-on-primary tabular-nums">
-                    {CATEGORIES.length} Categories
+                    {categories.length} Categories
                   </dd>
                 </div>
                 <div>
@@ -189,7 +193,7 @@ export default function HomePage() {
 
           {/* Mobile Horizontal Scroll Pills matching Stitch 11.1 */}
           <div className="flex md:hidden items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
-            {CATEGORIES.map((category) => (
+            {categories.map((category) => (
               <Link
                 key={category.slug}
                 href={`/products?category=${category.slug}`}
@@ -208,7 +212,7 @@ export default function HomePage() {
 
           {/* Desktop & Tablet Category Grid (Stitch card-interactive) */}
           <div className="hidden md:grid grid-cols-3 lg:grid-cols-6 gap-4">
-            {CATEGORIES.map((category) => (
+            {categories.map((category) => (
               <Link
                 key={category.slug}
                 href={`/products?category=${category.slug}`}
@@ -280,7 +284,7 @@ export default function HomePage() {
         </section>
 
         {/* Department Hardware Highlights (Interactive Filter Chips + All Categories) */}
-        <HomeShowcaseSection />
+        <HomeShowcaseSection products={showcaseProducts} />
 
         {/* Store Standards / Service Pillars */}
         <section

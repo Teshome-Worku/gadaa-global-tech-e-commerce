@@ -11,7 +11,7 @@ import {
   ShoppingCart,
   Zap,
 } from "lucide-react";
-import { type CatalogProduct, STORE_INFO, formatEtb } from "@/data/products";
+import { type CatalogProduct, STORE_INFO, formatEtb } from "@/lib/types/catalog";
 import { useStore } from "@/context/StoreContext";
 import { QuantitySelector } from "./QuantitySelector";
 

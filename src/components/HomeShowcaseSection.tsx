@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PRODUCTS, type CategorySlug } from "@/data/catalog";
+import { type CategorySlug, type Product } from "@/data/catalog";
 import { ProductCard } from "./ProductCard";
 
 type FilterTab = {
@@ -47,16 +47,20 @@ const FILTER_TABS: FilterTab[] = [
   },
 ];
 
-export function HomeShowcaseSection() {
+interface HomeShowcaseSectionProps {
+  products: Product[];
+}
+
+export function HomeShowcaseSection({ products }: HomeShowcaseSectionProps) {
   const [activeTab, setActiveTab] = useState<FilterTab["id"]>("all");
 
   const visibleProducts = useMemo(() => {
     const current = FILTER_TABS.find((t) => t.id === activeTab) ?? FILTER_TABS[0];
     if (activeTab === "all") {
-      return PRODUCTS.filter((p) => !p.isPopular).slice(0, 8);
+      return products.filter((p) => !p.isPopular).slice(0, 8);
     }
-    return PRODUCTS.filter((p) => current.categories.includes(p.category));
-  }, [activeTab]);
+    return products.filter((p) => current.categories.includes(p.category));
+  }, [activeTab, products]);
 
   return (
     <section

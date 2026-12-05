@@ -5,6 +5,9 @@ import { Footer } from "@/components/Footer";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { ToastNotification } from "@/components/ToastNotification";
 import { CatalogExplorer } from "@/components/catalog/CatalogExplorer";
+import { getCatalogPageData } from "@/lib/services/products/productService";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "All Products | Gadaa Global Technologies",
@@ -28,13 +31,19 @@ function CatalogFallback() {
   );
 }
 
-export default function AllProductsPage() {
+export default async function AllProductsPage() {
+  const { products, categories, brands } = await getCatalogPageData();
+
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       <Header />
       <main className="flex-1">
         <Suspense fallback={<CatalogFallback />}>
-          <CatalogExplorer />
+          <CatalogExplorer
+            initialProducts={products}
+            categories={categories}
+            brands={brands}
+          />
         </Suspense>
       </main>
       <Footer />

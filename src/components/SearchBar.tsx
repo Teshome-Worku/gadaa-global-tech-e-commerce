@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search, X } from "lucide-react";
-import { ALL_PRODUCTS, formatEtb } from "@/data/products";
+import { formatEtb, type CatalogProduct } from "@/lib/types/catalog";
 
 interface SearchBarProps {
   placeholder?: string;
@@ -18,18 +18,39 @@ export function SearchBar({
 }: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
+  const [matches, setMatches] = useState<CatalogProduct[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  const trimmed = query.trim().toLowerCase();
+  const trimmed = query.trim();
 
-  const matches = useMemo(() => {
-    if (trimmed.length < 2) return [];
-    const words = trimmed.split(/\s+/).filter(Boolean);
-    return ALL_PRODUCTS.filter((p) => {
-      const hay = `${p.name} ${p.brand} ${p.categoryLabel} ${p.shortSpecifications} ${p.tags.join(" ")}`.toLowerCase();
-      return words.every((w) => hay.includes(w));
-    }).slice(0, 6);
+  useEffect(() => {
+    if (trimmed.length < 2) {
+      setMatches([]);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const res = await fetch(
+          `/api/products?q=${encodeURIComponent(trimmed)}&limit=6`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as { items?: CatalogProduct[] };
+        setMatches(data.items ?? []);
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setMatches([]);
+        }
+      }
+    }, 160);
+
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
   }, [trimmed]);
 
   useEffect(() => {

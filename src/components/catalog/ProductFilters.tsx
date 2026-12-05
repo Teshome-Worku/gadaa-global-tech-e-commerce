@@ -2,13 +2,13 @@
 
 import React, { useMemo, useState } from "react";
 import { RotateCcw, Search, X } from "lucide-react";
-import {
-  ALL_PRODUCTS,
-  CATALOG_CATEGORIES,
-  type CatalogCategorySlug,
-  type ProductAvailability,
-  type ProductCondition,
-} from "@/data/products";
+import type {
+  CatalogCategoryMeta,
+  CatalogCategorySlug,
+  CatalogProduct,
+  ProductAvailability,
+  ProductCondition,
+} from "@/lib/types/catalog";
 import {
   AVAILABILITY_OPTIONS,
   CONDITION_OPTIONS,
@@ -26,6 +26,9 @@ import { FilterAccordion } from "./FilterAccordion";
 import { PriceRangeFilter } from "./PriceRangeFilter";
 
 interface ProductFiltersProps {
+  products: CatalogProduct[];
+  categories: CatalogCategoryMeta[];
+  brands: string[];
   filters: FilterState;
   activeFilterCount: number;
   onChange: (updater: (prev: FilterState) => FilterState) => void;
@@ -34,6 +37,9 @@ interface ProductFiltersProps {
 }
 
 export function ProductFilters({
+  products,
+  categories,
+  brands,
   filters,
   activeFilterCount,
   onChange,
@@ -44,7 +50,7 @@ export function ProductFilters({
 
   // Compute cross-filtered facet counts for accurate live numbers
   const presetCounts = useMemo(() => {
-    const base = filterProducts(ALL_PRODUCTS, filters, "price");
+    const base = filterProducts(products, filters, "price");
     const counts = {} as Record<PricePresetId, number>;
     for (const preset of PRICE_PRESETS) {
       counts[preset.id] = base.filter(
@@ -52,22 +58,25 @@ export function ProductFilters({
       ).length;
     }
     return counts;
-  }, [filters]);
+  }, [products, filters]);
 
   const categoryCounts = useMemo(() => {
-    const base = filterProducts(ALL_PRODUCTS, filters, "category");
+    const base = filterProducts(products, filters, "category");
     const counts = {} as Record<CatalogCategorySlug, number>;
-    for (const cat of CATALOG_CATEGORIES) {
+    for (const cat of categories) {
       counts[cat.slug] = base.filter((p) => p.category === cat.slug).length;
     }
     return counts;
-  }, [filters]);
+  }, [products, categories, filters]);
 
   const brandOptions = useMemo(() => {
-    const base = filterProducts(ALL_PRODUCTS, filters, "brand");
-    const allBrands = Array.from(new Set(ALL_PRODUCTS.map((p) => p.brand))).sort(
-      (a, b) => a.localeCompare(b)
-    );
+    const base = filterProducts(products, filters, "brand");
+    const allBrands =
+      brands.length > 0
+        ? brands
+        : Array.from(new Set(products.map((p) => p.brand))).sort((a, b) =>
+            a.localeCompare(b)
+          );
     const trimmed = brandSearch.trim().toLowerCase();
     return allBrands
       .map((brand) => ({
@@ -77,25 +86,25 @@ export function ProductFilters({
       .filter((item) =>
         trimmed ? item.brand.toLowerCase().includes(trimmed) : true
       );
-  }, [filters, brandSearch]);
+  }, [products, brands, filters, brandSearch]);
 
   const availabilityCounts = useMemo(() => {
-    const base = filterProducts(ALL_PRODUCTS, filters, "availability");
+    const base = filterProducts(products, filters, "availability");
     const counts = {} as Record<ProductAvailability, number>;
     for (const av of AVAILABILITY_OPTIONS) {
       counts[av] = base.filter((p) => p.availability === av).length;
     }
     return counts;
-  }, [filters]);
+  }, [products, filters]);
 
   const conditionCounts = useMemo(() => {
-    const base = filterProducts(ALL_PRODUCTS, filters, "condition");
+    const base = filterProducts(products, filters, "condition");
     const counts = {} as Record<ProductCondition, number>;
     for (const cond of CONDITION_OPTIONS) {
       counts[cond] = base.filter((p) => p.condition === cond).length;
     }
     return counts;
-  }, [filters]);
+  }, [products, filters]);
 
   const activeSpecFacets = useMemo(
     () => getActiveSpecFacets(filters.categories),
@@ -104,13 +113,13 @@ export function ProductFilters({
 
   const specValueGroups = useMemo(() => {
     if (activeSpecFacets.length === 0) return [];
-    const categoryPool = ALL_PRODUCTS.filter((p) =>
+    const categoryPool = products.filter((p) =>
       filters.categories.includes(p.category)
     );
     return activeSpecFacets
       .map((meta) => {
         const filteredExcludingSpec = filterProducts(
-          ALL_PRODUCTS,
+          products,
           filters,
           meta.key
         );
@@ -135,7 +144,7 @@ export function ProductFilters({
         };
       })
       .filter((group) => group.options.length > 0);
-  }, [activeSpecFacets, filters]);
+  }, [products, activeSpecFacets, filters]);
 
   function toggleCategory(slug: CatalogCategorySlug) {
     onChange((prev) => {
@@ -272,7 +281,7 @@ export function ProductFilters({
         activeCount={filters.categories.length}
       >
         <div className="flex flex-col gap-2">
-          {CATALOG_CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const checked = filters.categories.includes(cat.slug);
             const count = categoryCounts[cat.slug] ?? 0;
             return (

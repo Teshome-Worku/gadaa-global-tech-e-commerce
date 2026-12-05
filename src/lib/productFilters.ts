@@ -4,7 +4,7 @@ import type {
   ProductAvailability,
   ProductCondition,
   ProductSpecifications,
-} from "@/data/products";
+} from "@/lib/types/catalog";
 
 export type PricePresetId =
   | "under-10k"

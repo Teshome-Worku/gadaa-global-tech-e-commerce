@@ -3,11 +3,15 @@
 import React, { useEffect } from "react";
 import { RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import type { FilterState } from "@/lib/productFilters";
+import type { CatalogCategoryMeta, CatalogProduct } from "@/lib/types/catalog";
 import { ProductFilters } from "./ProductFilters";
 
 interface MobileFilterDrawerProps {
   open: boolean;
   onClose: () => void;
+  products: CatalogProduct[];
+  categories: CatalogCategoryMeta[];
+  brands: string[];
   filters: FilterState;
   activeFilterCount: number;
   matchingCount: number;
@@ -18,6 +22,9 @@ interface MobileFilterDrawerProps {
 export function MobileFilterDrawer({
   open,
   onClose,
+  products,
+  categories,
+  brands,
   filters,
   activeFilterCount,
   matchingCount,
@@ -79,6 +86,9 @@ export function MobileFilterDrawer({
         {/* Scrollable Filter Groups */}
         <div className="flex-1 overflow-y-auto px-4 py-4">
           <ProductFilters
+            products={products}
+            categories={categories}
+            brands={brands}
             filters={filters}
             activeFilterCount={activeFilterCount}
             onChange={onChange}

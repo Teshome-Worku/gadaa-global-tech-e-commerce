@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import { type Product, formatEtb } from "@/data/catalog";
-import { type CatalogProduct } from "@/data/products";
+import { type CatalogProduct } from "@/lib/types/catalog";
 import { useStore } from "@/context/StoreContext";
 
 interface ProductCardProps {

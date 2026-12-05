@@ -1,4 +1,4 @@
-import type { CatalogCategorySlug, CatalogProduct } from "@/data/products";
+import type { CatalogCategorySlug, CatalogProduct } from "@/lib/types/catalog";
 
 const COMPLEMENTARY_CATEGORIES: Record<CatalogCategorySlug, CatalogCategorySlug[]> = {
   laptops: ["accessories", "printers", "desktop-computers", "tablets"],
