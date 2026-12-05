@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,14 +19,44 @@ import { MobileDrawer } from "./MobileDrawer";
 
 export function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const { cartCount, wishlistCount } = useStore();
   const isHome = pathname === "/";
   const isProducts = pathname?.startsWith("/products");
 
+  useEffect(() => {
+    const headerEl = headerRef.current;
+    if (!headerEl) return;
+
+    const syncHeight = () => {
+      const height = Math.round(headerEl.getBoundingClientRect().height);
+      if (height > 0) {
+        document.documentElement.style.setProperty(
+          "--site-header-height",
+          `${height}px`
+        );
+      }
+    };
+
+    syncHeight();
+
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", syncHeight);
+      return () => window.removeEventListener("resize", syncHeight);
+    }
+
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(headerEl);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
-      <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant"
+      >
         {/* Desktop Top Utility Bar */}
         <div className="hidden md:block bg-light-primary text-light-on-primary">
           <div className="max-w-[1360px] mx-auto px-6 py-2 flex items-center justify-between gap-4 text-body-sm">

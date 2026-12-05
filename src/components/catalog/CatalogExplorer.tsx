@@ -171,12 +171,12 @@ export function CatalogExplorer({
       {/* Main Two-Column Catalog Layout */}
       <div
         ref={catalogTopRef}
-        className="flex flex-col lg:flex-row items-start gap-6 scroll-mt-24"
+        className="flex flex-col lg:flex-row items-start gap-6 scroll-mt-[calc(var(--site-header-height)+12px)]"
       >
-        {/* LEFT SIDEBAR (272px fixed width on lg+, matches Stitch 260-280px catalog pattern) */}
+        {/* LEFT SIDEBAR (272px fixed width on lg+, sticky below Header with independent scroll) */}
         <aside
           aria-label="Product Filters"
-          className="hidden lg:block w-[272px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4"
+          className="hidden lg:block w-[272px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 lg:sticky lg:top-[calc(var(--site-header-height)+12px)] lg:max-h-[calc(100vh-var(--site-header-height)-24px)] lg:overflow-y-auto lg:overscroll-contain catalog-sidebar-scroll"
         >
           <ProductFilters
             products={initialProducts}
@@ -190,25 +190,28 @@ export function CatalogExplorer({
         </aside>
 
         {/* RIGHT PRODUCT WORKSPACE */}
-        <div className="flex-1 min-w-0 w-full flex flex-col gap-4">
-          <ProductToolbar
-            searchQuery={filters.search}
-            onSearchChange={(val) =>
-              updateFilters((prev) => ({ ...prev, search: val }))
-            }
-            sortBy={sortBy}
-            onSortChange={setSortBy}
-            viewMode={viewMode}
-            onViewModeChange={setViewMode}
-            totalMatching={totalMatching}
-            showingFrom={showingFrom}
-            showingTo={showingTo}
-            activeFilterCount={activeChips.length}
-            activeChips={activeChips}
-            onRemoveChip={handleRemoveChip}
-            onClearAll={handleClearAll}
-            onOpenMobileFilters={() => setMobileFiltersOpen(true)}
-          />
+        <div className="flex-1 min-w-0 w-full flex flex-col">
+          {/* Sticky Search, Sort & View Toolbar right below Header */}
+          <div className="sticky top-[var(--site-header-height)] z-20 bg-light-surface pt-3 pb-4 -mt-3">
+            <ProductToolbar
+              searchQuery={filters.search}
+              onSearchChange={(val) =>
+                updateFilters((prev) => ({ ...prev, search: val }))
+              }
+              sortBy={sortBy}
+              onSortChange={setSortBy}
+              viewMode={viewMode}
+              onViewModeChange={setViewMode}
+              totalMatching={totalMatching}
+              showingFrom={showingFrom}
+              showingTo={showingTo}
+              activeFilterCount={activeChips.length}
+              activeChips={activeChips}
+              onRemoveChip={handleRemoveChip}
+              onClearAll={handleClearAll}
+              onOpenMobileFilters={() => setMobileFiltersOpen(true)}
+            />
+          </div>
 
           {paginatedProducts.length === 0 ? (
             <EmptySearchResults
