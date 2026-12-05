@@ -3,7 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Heart } from "lucide-react";
-import { formatEtb, type CatalogProduct } from "@/lib/types/catalog";
+import {
+  formatEtb,
+  getMaxOrderQuantity,
+  type CatalogProduct,
+} from "@/lib/types/catalog";
 import { useStore } from "@/context/StoreContext";
 
 interface ProductListItemProps {
@@ -14,7 +18,8 @@ export function ProductListItem({ product }: ProductListItemProps) {
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
   const wishlisted = isWishlisted(product.id);
   const isCutout = product.imageFit === "contain";
-  const isOutOfStock = product.availability === "Out of Stock";
+  const maxOrderQuantity = getMaxOrderQuantity(product);
+  const isOutOfStock = maxOrderQuantity <= 0;
 
   const discountPct =
     product.originalPrice && product.originalPrice > product.price
@@ -147,7 +152,12 @@ export function ProductListItem({ product }: ProductListItemProps) {
               <button
                 type="button"
                 disabled={isOutOfStock}
-                onClick={() => addToCart(product.id, product.shortName)}
+                onClick={() =>
+                  addToCart(product.id, product.shortName, 1, {
+                    maxQuantity: maxOrderQuantity,
+                    availability: product.availability,
+                  })
+                }
                 className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-light-secondary text-light-on-secondary hover:bg-light-secondary-container transition-colors duration-state-change disabled:opacity-45 disabled:pointer-events-none"
               >
                 <span className="font-label text-label-md">

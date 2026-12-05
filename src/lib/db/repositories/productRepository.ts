@@ -102,6 +102,10 @@ function mapRowToCatalogProduct(row: ProductCardRow): CatalogProduct {
       ? "Refurbished"
       : "Brand New";
 
+  const availableUnits = row.inventory
+    ? Math.max(0, row.inventory.quantity - row.inventory.reservedQuantity)
+    : 0;
+
   return {
     id: row.id,
     sku: row.sku,
@@ -117,6 +121,7 @@ function mapRowToCatalogProduct(row: ProductCardRow): CatalogProduct {
     shortSpecifications: row.shortDescription,
     specifications: (row.specifications ?? {}) as ProductSpecifications,
     availability: deriveAvailability(row.status, row.inventory),
+    stockQuantity: availableUnits,
     condition,
     image: primary?.imageUrl ?? "/images/gadaa-logo.png",
     imageAlt: primary?.altText ?? row.name,
@@ -416,4 +421,41 @@ export async function findAllPublishedSlugs(): Promise<string[]> {
     orderBy: { releaseOrder: "desc" },
   });
   return rows.map((r) => r.slug);
+}
+
+export async function findProductsByIds(
+  ids: string[]
+): Promise<Map<string, { product: CatalogProduct; isPublished: boolean }>> {
+  const result = new Map<
+    string,
+    { product: CatalogProduct; isPublished: boolean }
+  >();
+  if (ids.length === 0) return result;
+
+  const prisma = getPrismaClient();
+  const rows = await prisma.product.findMany({
+    where: { id: { in: ids } },
+    select: {
+      ...productCardSelect,
+      images: {
+        where: { isPrimary: true },
+        take: 1,
+        select: {
+          imageUrl: true,
+          altText: true,
+          isPrimary: true,
+          sortOrder: true,
+        },
+        orderBy: { sortOrder: "asc" },
+      },
+    },
+  });
+
+  for (const row of rows) {
+    result.set(row.id, {
+      product: mapRowToCatalogProduct(row),
+      isPublished: row.status === ProductStatus.PUBLISHED,
+    });
+  }
+  return result;
 }

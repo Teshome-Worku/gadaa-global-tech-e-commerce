@@ -11,7 +11,13 @@ import {
   ShoppingCart,
   Zap,
 } from "lucide-react";
-import { type CatalogProduct, STORE_INFO, formatEtb } from "@/lib/types/catalog";
+import {
+  getMaxOrderQuantity,
+  type CatalogProduct,
+  STORE_INFO,
+  formatEtb,
+} from "@/lib/types/catalog";
+import { multiplyPriceEtb } from "@/lib/money";
 import { useStore } from "@/context/StoreContext";
 import { QuantitySelector } from "./QuantitySelector";
 
@@ -23,17 +29,28 @@ export function ProductPurchaseActions({
   product,
 }: ProductPurchaseActionsProps) {
   const router = useRouter();
-  const { addToCart, toggleWishlist, isWishlisted } = useStore();
+  const { addToCart, toggleWishlist, isWishlisted, getCartItemQuantity } =
+    useStore();
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
 
-  const isOutOfStock = product.availability === "Out of Stock";
+  const maxOrderQuantity = getMaxOrderQuantity(product);
+  const isOutOfStock = maxOrderQuantity <= 0;
+  const inCartQty = getCartItemQuantity(product.id);
+  const remainingAddable = Math.max(0, maxOrderQuantity - inCartQty);
+  const selectorMax = Math.max(1, maxOrderQuantity);
   const wishlisted = isWishlisted(product.id);
 
   useEffect(() => {
     setQuantity(1);
     setJustAdded(false);
   }, [product.id]);
+
+  useEffect(() => {
+    if (quantity > selectorMax) {
+      setQuantity(selectorMax);
+    }
+  }, [quantity, selectorMax]);
 
   useEffect(() => {
     if (!justAdded) return;
@@ -43,13 +60,30 @@ export function ProductPurchaseActions({
 
   const handleAddToCart = () => {
     if (isOutOfStock) return;
-    addToCart(product.id, product.shortName, quantity);
-    setJustAdded(true);
+    const res = addToCart(product.id, product.shortName, quantity, {
+      maxQuantity: maxOrderQuantity,
+      availability: product.availability,
+    });
+    if (res.ok) {
+      setJustAdded(true);
+    }
   };
 
   const handleBuyNow = () => {
     if (isOutOfStock) return;
-    addToCart(product.id, product.shortName, quantity);
+    if (inCartQty === 0) {
+      addToCart(product.id, product.shortName, quantity, {
+        maxQuantity: maxOrderQuantity,
+        availability: product.availability,
+        silent: true,
+      });
+    } else if (remainingAddable > 0) {
+      addToCart(product.id, product.shortName, Math.min(quantity, remainingAddable), {
+        maxQuantity: maxOrderQuantity,
+        availability: product.availability,
+        silent: true,
+      });
+    }
     router.push("/cart");
   };
 
@@ -70,6 +104,8 @@ export function ProductPurchaseActions({
             quantity={quantity}
             onChange={setQuantity}
             disabled={isOutOfStock}
+            min={1}
+            max={selectorMax}
           />
         </div>
 
@@ -77,8 +113,17 @@ export function ProductPurchaseActions({
           <p className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
             Subtotal:{" "}
             <strong className="text-light-on-surface font-semibold">
-              {formatEtb(product.price * quantity)}
+              {formatEtb(multiplyPriceEtb(product.price, quantity))}
             </strong>
+          </p>
+        )}
+
+        {!isOutOfStock && (
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            {product.availability === "Available on Request"
+              ? `Up to ${maxOrderQuantity} units per request`
+              : `${maxOrderQuantity} available`}
+            {inCartQty > 0 ? ` • ${inCartQty} in cart` : ""}
           </p>
         )}
       </div>
@@ -179,7 +224,7 @@ export function ProductPurchaseActions({
             <span>{STORE_INFO.phoneDisplay}</span>
           </span>
           <span className="text-light-on-surface-variant text-xs">
-            Illustrative demo catalog pricing — confirm stock in-store
+            Confirm live stock &amp; ETB pricing at Bole showroom
           </span>
         </div>
       </div>

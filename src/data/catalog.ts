@@ -44,6 +44,7 @@ export interface Product {
   priceEtb: number;
   specs: string;
   status: StockStatus;
+  stockQuantity?: number;
   image: string;
   imageAlt: string;
   isPopular?: boolean;

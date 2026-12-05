@@ -64,6 +64,7 @@ function mapCatalogProductToHomeProduct(p: CatalogProduct): HomeProduct {
     priceEtb: p.price,
     specs: p.shortSpecifications,
     status: p.availability === "Out of Stock" ? "Available on Request" : p.availability,
+    stockQuantity: p.stockQuantity,
     image: p.image,
     imageAlt: p.imageAlt,
     isPopular: p.isPopular,

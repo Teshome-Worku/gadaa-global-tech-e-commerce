@@ -49,6 +49,7 @@ export interface CatalogProduct {
   shortSpecifications: string;
   specifications: ProductSpecifications;
   availability: ProductAvailability;
+  stockQuantity?: number;
   condition: ProductCondition;
   image: string;
   imageAlt: string;
@@ -59,6 +60,70 @@ export interface CatalogProduct {
   isHomeShowcase?: boolean;
   releaseOrder: number;
   tags: string[];
+}
+
+export const MAX_REQUEST_ORDER_QUANTITY = 10;
+export const MAX_CART_LINE_QUANTITY = 99;
+
+export function getMaxOrderQuantity(product: {
+  availability: ProductAvailability;
+  stockQuantity?: number;
+}): number {
+  if (product.availability === "Out of Stock") {
+    return 0;
+  }
+  if (product.availability === "Available on Request") {
+    return MAX_REQUEST_ORDER_QUANTITY;
+  }
+  if (typeof product.stockQuantity === "number") {
+    return Math.min(MAX_CART_LINE_QUANTITY, Math.max(0, Math.floor(product.stockQuantity)));
+  }
+  return MAX_CART_LINE_QUANTITY;
+}
+
+export interface CartItemInput {
+  productId: string;
+  quantity: number;
+}
+
+export interface ResolvedCartLine {
+  productId: string;
+  requestedQuantity: number;
+  quantity: number;
+  maxOrderQuantity: number;
+  isAvailableForCheckout: boolean;
+  isRemoved: boolean;
+  adjustmentReason?: string;
+  lineSubtotal: number;
+  lineSavings: number;
+  product: CatalogProduct | null;
+}
+
+export interface ResolvedWishlistItem {
+  productId: string;
+  isRemoved: boolean;
+  isAvailableForCart: boolean;
+  maxOrderQuantity: number;
+  product: CatalogProduct | null;
+}
+
+export interface ResolvedCartSummary {
+  totalUnits: number;
+  checkoutUnits: number;
+  validItemCount: number;
+  unavailableItemCount: number;
+  subtotalEtb: number;
+  savingsEtb: number;
+  hasAdjustments: boolean;
+  canProceedToCheckout: boolean;
+}
+
+export interface ResolvedStoreResponse {
+  cartLines: ResolvedCartLine[];
+  wishlistItems: ResolvedWishlistItem[];
+  summary: ResolvedCartSummary;
+  notices: string[];
+  dataSource: "postgresql" | "static-fallback";
 }
 
 export interface CatalogCategoryMeta {

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import { type Product, formatEtb } from "@/data/catalog";
-import { type CatalogProduct } from "@/lib/types/catalog";
+import { getMaxOrderQuantity, type CatalogProduct } from "@/lib/types/catalog";
 import { useStore } from "@/context/StoreContext";
 
 interface ProductCardProps {
@@ -52,7 +52,11 @@ export function ProductCard({
     "status" in product ? product.status : product.availability;
   const condition =
     showCatalogExtras && "condition" in product ? product.condition : null;
-  const isOutOfStock = availability === "Out of Stock";
+  const maxOrderQuantity = getMaxOrderQuantity({
+    availability,
+    stockQuantity: product.stockQuantity,
+  });
+  const isOutOfStock = maxOrderQuantity <= 0;
 
   const statusPillClass =
     availability === "In Stock"
@@ -184,7 +188,12 @@ export function ProductCard({
           <button
             type="button"
             disabled={isOutOfStock}
-            onClick={() => addToCart(product.id, product.shortName)}
+            onClick={() =>
+              addToCart(product.id, product.shortName, 1, {
+                maxQuantity: maxOrderQuantity,
+                availability,
+              })
+            }
             className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-light-secondary text-light-on-secondary hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary disabled:opacity-45 disabled:pointer-events-none"
           >
             <span className="font-label text-label-sm sm:text-label-md">

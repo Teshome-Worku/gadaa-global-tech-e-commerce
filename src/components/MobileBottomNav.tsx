@@ -10,6 +10,8 @@ export function MobileBottomNav() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isProducts = pathname?.startsWith("/products");
+  const isCart = pathname === "/cart";
+  const isContact = pathname === "/contact";
 
   return (
     <nav
@@ -40,7 +42,11 @@ export function MobileBottomNav() {
       </Link>
       <Link
         href="/cart"
-        className="relative flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-secondary py-0.5 transition-colors"
+        className={`relative flex flex-col items-center gap-0.5 py-0.5 transition-colors ${
+          isCart
+            ? "text-light-secondary"
+            : "text-light-on-surface-variant hover:text-light-secondary"
+        }`}
       >
         <span className="relative inline-flex">
           <ShoppingCart className="w-5 h-5" aria-hidden="true" />
@@ -54,7 +60,11 @@ export function MobileBottomNav() {
       </Link>
       <Link
         href="/contact"
-        className="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-secondary py-0.5 transition-colors"
+        className={`flex flex-col items-center gap-0.5 py-0.5 transition-colors ${
+          isContact
+            ? "text-light-secondary"
+            : "text-light-on-surface-variant hover:text-light-secondary"
+        }`}
       >
         <Headphones className="w-5 h-5" aria-hidden="true" />
         <span className="font-label text-label-sm">Contact</span>
