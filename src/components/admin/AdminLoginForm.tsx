@@ -110,7 +110,7 @@ export function AdminLoginForm() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#090C12] via-[#090C12]/45 to-[#090C12]/55"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#090C12]/95 via-[#090C12]/65 to-transparent"
         />
 
         <div className="relative z-10 flex flex-col justify-between p-8 xl:p-10 w-full">
@@ -199,10 +199,6 @@ export function AdminLoginForm() {
                 priority
                 sizes="(max-width: 1024px) 100vw, 440px"
                 className="object-cover object-center"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0F1218] via-transparent to-black/25"
               />
             </div>
             <div className="px-4 py-3.5 flex flex-col gap-1">
