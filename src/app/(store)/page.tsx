@@ -30,14 +30,27 @@ export default async function HomePage() {
       <Header />
 
       <main className="flex-1 flex flex-col gap-8 md:gap-12 pb-8 md:pb-14">
-        {/* Hero Section (Stitch Deep Navy Banner + Genuine Gadaa Showroom Display) */}
+        {/* Full-bleed Gadaa showroom hero */}
         <section
           aria-labelledby="hero-heading"
-          className="bg-light-primary text-light-on-primary border-b border-light-primary-container"
+          className="relative isolate overflow-hidden bg-light-primary text-light-on-primary border-b border-light-primary-container"
         >
-          <div className="max-w-[1360px] mx-auto px-4 md:px-6 py-6 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <Image
+            src="/images/gadaa-storefront.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="hero-background-image object-cover object-center"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-[#000d25]/45 via-[#000d25]/35 to-[#000d25]/25"
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto flex min-h-[560px] max-w-[1360px] items-center px-4 py-12 md:min-h-[620px] md:px-6 md:py-16">
             {/* Hero Text & CTAs */}
-            <div className="lg:col-span-7 flex flex-col gap-4 md:gap-5">
+            <div className="flex max-w-2xl flex-col gap-4 md:gap-5">
               <span className="inline-flex self-start items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-container border border-light-outline text-light-on-primary-container font-label text-label-sm">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{STORE_INFO.city}</span>
@@ -55,18 +68,6 @@ export default async function HomePage() {
                 cameras, and accessories from trusted brands — available at our
                 Bole showroom in Addis Ababa.
               </p>
-
-              {/* Mobile Hero Image Placement matching Stitch 11.1 */}
-              <div className="lg:hidden relative w-full aspect-[16/10] rounded border border-light-primary-container overflow-hidden bg-light-primary-container">
-                <Image
-                  src="/images/gadaa-laptops.png"
-                  alt="Convertible laptops and smartphones displayed inside Gadaa Global Technologies showroom"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  className="object-cover object-[center_62%]"
-                />
-              </div>
 
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                 <a
@@ -93,7 +94,7 @@ export default async function HomePage() {
               </div>
 
               {/* Desktop Key Store Facts Bar */}
-              <dl className="hidden md:grid grid-cols-3 gap-4 pt-4 mt-2 border-t border-light-primary-container max-w-xl">
+              <dl className="grid grid-cols-1 gap-2 border-t border-white/25 pt-4 mt-2 sm:grid-cols-3 sm:gap-4">
                 <div>
                   <dt className="font-body text-body-sm text-light-on-primary-container">
                     Catalog Selection
@@ -119,39 +120,6 @@ export default async function HomePage() {
                   </dd>
                 </div>
               </dl>
-            </div>
-
-            {/* Desktop Hero Showroom Showcase */}
-            <div className="hidden lg:block lg:col-span-5">
-              <div className="relative rounded border border-light-outline/40 bg-light-primary-container overflow-hidden">
-                <div className="relative aspect-[4/4] max-h-[420px] w-full">
-                  <Image
-                    src="/images/gadaa-laptops.png"
-                    alt="Gadaa Global Technologies interior display featuring convertible laptops, smartphones, and accessories"
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 520px, 100vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-                <div className="px-4 py-3 bg-light-primary-container border-t border-light-outline/30 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-headline text-title-sm text-light-on-primary">
-                      Gadaa Bole Showroom Floor
-                    </p>
-                    <p className="font-body text-body-sm text-light-on-primary-container">
-                      Laptops, Smartphones &amp; Accessories Display
-                    </p>
-                  </div>
-                  <Link
-                    href="/products"
-                    className="font-label text-label-md text-light-on-primary-container hover:text-light-on-primary inline-flex items-center gap-1 shrink-0"
-                  >
-                    <span>Browse</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
             </div>
           </div>
         </section>
