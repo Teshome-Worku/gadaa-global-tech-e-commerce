@@ -11,6 +11,7 @@ import {
   History,
   Package,
   Phone,
+  RefreshCw,
   ShieldAlert,
   Store,
   Truck,
@@ -65,6 +66,7 @@ export function AdminOrderDetailView({
 
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const [updatingPayment, setUpdatingPayment] = useState(false);
+  const [retryingTelegram, setRetryingTelegram] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
     message: string;
@@ -187,6 +189,50 @@ export function AdminOrderDetailView({
     }
   };
 
+  const handleTelegramRetry = async () => {
+    if (retryingTelegram || order.telegramNotificationStatus === "SENT") return;
+    setRetryingTelegram(true);
+    setFeedback(null);
+    try {
+      const res = await fetch(`/api/admin/orders/${order.id}/telegram`, {
+        method: "POST",
+        cache: "no-store",
+      });
+      const json = (await res.json().catch(() => null)) as {
+        error?: string;
+        alreadySent?: boolean;
+        result?: { ok: boolean; status: string; error?: string };
+      } | null;
+
+      if (!res.ok || !json?.result?.ok) {
+        setFeedback({
+          type: "error",
+          message:
+            json?.result?.error ??
+            json?.error ??
+            "Telegram notification could not be sent.",
+        });
+        return;
+      }
+
+      setOrder({ ...order, telegramNotificationStatus: "SENT" });
+      router.refresh();
+      setFeedback({
+        type: "success",
+        message: json.alreadySent
+          ? "This order was already sent to Telegram."
+          : "Order notification sent to Telegram.",
+      });
+    } catch {
+      setFeedback({
+        type: "error",
+        message: "Network error while retrying Telegram notification.",
+      });
+    } finally {
+      setRetryingTelegram(false);
+    }
+  };
+
   const isPickup = order.fulfillmentMethod === "STORE_PICKUP";
 
   return (
@@ -234,6 +280,21 @@ export function AdminOrderDetailView({
           </p>
         </div>
       </div>
+
+      {order.telegramNotificationStatus !== "SENT" && (
+        <button
+          type="button"
+          onClick={() => void handleTelegramRetry()}
+          disabled={retryingTelegram}
+          className="inline-flex items-center gap-2 self-start rounded border border-light-outline-variant bg-white px-3.5 py-2 font-label text-label-md text-light-secondary hover:bg-light-surface-container disabled:opacity-60"
+        >
+          <RefreshCw
+            className={`h-4 w-4 ${retryingTelegram ? "animate-spin" : ""}`}
+            aria-hidden="true"
+          />
+          {retryingTelegram ? "Retrying notification…" : "Retry Telegram notification"}
+        </button>
+      )}
 
       {feedback && (
         <div

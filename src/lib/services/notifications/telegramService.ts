@@ -146,58 +146,56 @@ export async function sendOrderTelegramNotification(
   const text = formatTelegramOrderMessage(order);
   const endpoint = `https://api.telegram.org/bot${botToken}/sendMessage`;
 
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-        parse_mode: "HTML",
-        disable_web_page_preview: true,
-      }),
-      signal: AbortSignal.timeout(8000),
-      cache: "no-store",
-    });
+  let lastError = "Unknown Telegram transport error.";
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text,
+          parse_mode: "HTML",
+          disable_web_page_preview: true,
+        }),
+        signal: AbortSignal.timeout(8000),
+        cache: "no-store",
+      });
 
-    if (!response.ok) {
-      const errBody = await response.text().catch(() => "");
-      const snippet = errBody.slice(0, 240);
-      return {
-        ok: false,
-        status: "FAILED",
-        error: `Telegram API HTTP ${response.status}${snippet ? `: ${snippet}` : ""}`,
-      };
+      if (!response.ok) {
+        const errBody = await response.text().catch(() => "");
+        const snippet = errBody.slice(0, 240);
+        const error = `Telegram API HTTP ${response.status}${snippet ? `: ${snippet}` : ""}`;
+        // Retry server errors and rate limits; client errors need configuration fixes.
+        if ((response.status < 500 && response.status !== 429) || attempt === 3) {
+          return { ok: false, status: "FAILED", error };
+        }
+        lastError = error;
+      } else {
+        const json = (await response.json().catch(() => null)) as {
+          ok?: boolean;
+          description?: string;
+        } | null;
+
+        if (json?.ok) return { ok: true, status: "SENT" };
+        return {
+          ok: false,
+          status: "FAILED",
+          error: json?.description ?? "Telegram API returned ok=false.",
+        };
+      }
+    } catch (error) {
+      const cause = error instanceof Error && "cause" in error ? error.cause : undefined;
+      const causeMessage = cause instanceof Error ? ` (${cause.message})` : "";
+      lastError = `${error instanceof Error ? error.message : "Unknown Telegram transport error."}${causeMessage}`;
     }
 
-    const json = (await response.json().catch(() => null)) as {
-      ok?: boolean;
-      description?: string;
-    } | null;
-
-    if (!json?.ok) {
-      return {
-        ok: false,
-        status: "FAILED",
-        error: json?.description ?? "Telegram API returned ok=false.",
-      };
+    if (attempt < 3) {
+      await new Promise((resolve) => setTimeout(resolve, attempt * 500));
     }
-
-    return {
-      ok: true,
-      status: "SENT",
-    };
-  } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Unknown Telegram transport error.";
-    return {
-      ok: false,
-      status: "FAILED",
-      error: message.slice(0, 300),
-    };
   }
+
+  return { ok: false, status: "FAILED", error: lastError.slice(0, 300) };
 }
 
 export interface TelegramOrderStatusUpdatePayload {
