@@ -34,100 +34,128 @@ export default async function HomePage() {
       <Header />
 
       <main className="flex-1 flex flex-col gap-8 md:gap-12 pb-8 md:pb-14">
-        {/* Premium electronics hero */}
+        {/* Premium electronics hero — vertically centered to fit cleanly above the fold */}
         <section
           aria-labelledby="hero-heading"
-          className="relative isolate overflow-hidden border-b border-white/10 bg-[#030b1c] text-white"
+          className="relative isolate overflow-hidden border-b border-white/10 bg-[#030b1c] text-white lg:min-h-[calc(100svh-var(--site-header-height))] lg:max-h-[760px] flex items-center"
         >
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden"
             aria-hidden="true"
           >
-            <div className="absolute -left-40 top-[-18rem] h-[42rem] w-[42rem] rounded-full bg-blue-600/10 blur-3xl" />
-            <div className="absolute right-[-10rem] top-[-15rem] h-[44rem] w-[58rem] rounded-full bg-blue-500/20 blur-3xl" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_48%,rgba(19,104,255,0.18),transparent_48%)]" />
+            <div className="absolute -left-40 top-[-18rem] h-[42rem] w-[42rem] rounded-full bg-blue-600/15 blur-3xl" />
+            <div className="absolute right-[-8rem] top-[-12rem] h-[40rem] w-[52rem] rounded-full bg-blue-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_48%,rgba(19,104,255,0.22),transparent_52%)]" />
           </div>
 
-          <div className="relative mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-5 px-4 py-10 sm:gap-8 sm:px-6 sm:py-12 lg:min-h-[620px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-2 lg:py-14">
-            <div className="relative z-10 flex max-w-[590px] flex-col items-start gap-5 sm:gap-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/50 bg-blue-500/10 px-4 py-2 font-label text-label-md text-blue-100 shadow-[0_0_28px_rgba(0,102,255,0.12)]">
-                <Zap className="h-4 w-4 fill-current text-blue-300" aria-hidden="true" />
+          <div className="relative mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-6 px-4 py-6 sm:gap-8 sm:px-6 sm:py-8 lg:grid-cols-12 lg:gap-6 lg:py-6">
+            {/* Left Column — Headline, Description & CTAs */}
+            <div className="relative z-10 lg:col-span-5 flex max-w-[540px] flex-col items-start gap-4 sm:gap-5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/50 bg-blue-500/10 px-3.5 py-1.5 font-label text-label-sm sm:text-label-md text-blue-100 shadow-[0_0_24px_rgba(0,102,255,0.16)]">
+                <Zap className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current text-blue-300" aria-hidden="true" />
                 Premium Electronics Store
               </span>
 
               <h1
                 id="hero-heading"
-                className="max-w-[590px] text-balance font-display text-[2.75rem] font-bold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-[3.75rem] xl:text-[4.5rem] 2xl:text-[5rem]"
+                className="text-balance font-display text-[2.25rem] font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.1rem] xl:text-[3.75rem]"
               >
                 Precision Tech
                 <br />
-                for <span className="bg-gradient-to-r from-blue-500 via-blue-400 to-sky-300 bg-clip-text italic text-transparent">Work &amp; Life</span>
+                for{" "}
+                <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-blue-500 bg-clip-text italic text-transparent">
+                  Work &amp; Life
+                </span>
               </h1>
 
-              <p className="max-w-[500px] font-body text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+              <p className="max-w-[470px] font-body text-body-md leading-relaxed text-slate-300 sm:text-body-lg">
                 Discover smartphones, laptops, printers and more from trusted
                 technology brands &mdash; all in one place.
               </p>
 
-              <div className="grid w-full max-w-[440px] grid-cols-2 gap-3 pt-1 sm:flex sm:w-auto sm:max-w-none sm:gap-4">
+              <div className="grid w-full max-w-[400px] grid-cols-2 gap-3 pt-1 sm:flex sm:w-auto sm:max-w-none sm:gap-3.5">
                 <Link
                   href="/products"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-blue-600 px-4 py-3 font-label text-label-md text-white shadow-[0_10px_30px_rgba(0,91,255,0.28)] transition hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 sm:px-7 sm:text-label-lg"
+                  className="inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-2 rounded-full bg-[#0266FF] px-5 py-2.5 font-label text-label-md text-white shadow-[0_10px_28px_rgba(2,102,255,0.35)] transition hover:bg-[#1D74FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 sm:px-7 sm:text-label-lg"
                 >
-                  Shop Now
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <span>Shop Now</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </Link>
                 <a
                   href={primaryPhoneHref}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-300/80 bg-white/[0.03] px-4 py-3 font-label text-label-md text-white transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 sm:px-7 sm:text-label-lg"
+                  className="inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/[0.04] px-5 py-2.5 font-label text-label-md text-white transition hover:border-white/70 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 sm:px-7 sm:text-label-lg"
                 >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  Call Now
+                  <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Call Now</span>
                 </a>
               </div>
             </div>
 
+            {/* Right Column — Art-Directed Product Composition */}
             <div
               role="img"
-              aria-label="Laptop, smartphone and printer product showcase"
-              className="relative mx-auto h-[300px] w-full max-w-[680px] sm:h-[390px] md:h-[450px] lg:h-[520px]"
+              aria-label="Laptop, smartphone, and printer electronics product showcase"
+              className="relative mx-auto w-full max-w-[660px] lg:col-span-7 lg:max-w-none h-[265px] sm:h-[340px] md:h-[380px] lg:h-[clamp(350px,calc(100svh-var(--site-header-height)-56px),490px)]"
             >
-              <div className="absolute left-[18%] top-[9%] h-[62%] w-[70%] rounded-full bg-blue-500/25 blur-[70px]" aria-hidden="true" />
-              <div className="absolute bottom-[8%] left-[4%] h-[25%] w-[91%] rounded-[50%] border border-blue-300/35 bg-gradient-to-b from-blue-300/20 via-blue-800/25 to-[#020817] shadow-[0_24px_65px_rgba(0,91,255,0.26)]" aria-hidden="true" />
-              <div className="absolute bottom-[17%] left-[11%] h-px w-[76%] bg-gradient-to-r from-transparent via-blue-300/80 to-transparent" aria-hidden="true" />
+              {/* Studio Backlight & Display Pedestal */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-[8%] top-[6%] bottom-[16%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.34),rgba(14,165,233,0.12)_48%,transparent_74%)] blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[8%] top-[14%] h-[58%] w-[52%] rounded-full bg-sky-400/15 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[4%] left-[4%] right-[4%] h-[22%] rounded-[50%] border border-blue-300/30 bg-gradient-to-b from-blue-400/20 via-blue-900/30 to-[#020817] shadow-[0_20px_55px_rgba(0,91,255,0.28)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[14%] left-[12%] right-[12%] h-px bg-gradient-to-r from-transparent via-sky-300/75 to-transparent"
+              />
 
+              {/* Laptop (Left-Center Anchor) */}
               <Image
                 src="/images/products/laptops/hp-elitebook-840-g8.png"
                 alt=""
                 width={960}
                 height={887}
                 priority
-                sizes="(min-width: 1024px) 560px, 90vw"
-                className="absolute bottom-[8%] left-[-3%] z-10 h-[75%] w-[82%] object-contain drop-shadow-[0_28px_28px_rgba(0,0,0,0.55)]"
+                sizes="(min-width: 1024px) 460px, 65vw"
+                className="pointer-events-none absolute bottom-[9%] left-[1%] sm:left-[2%] z-10 h-[78%] w-[62%] object-contain object-bottom drop-shadow-[0_24px_28px_rgba(0,0,0,0.65)]"
               />
+
+              {/* Smartphones (Upper-Right, clear of laptop display) */}
               <Image
                 src="/images/products/smartphones/iphone-15-pro.png"
                 alt=""
                 width={960}
                 height={1279}
-                sizes="(min-width: 1024px) 260px, 42vw"
-                className="absolute right-[9%] top-[0%] z-20 h-[72%] w-[38%] object-contain drop-shadow-[0_22px_24px_rgba(0,0,0,0.48)]"
+                priority
+                sizes="(min-width: 1024px) 260px, 38vw"
+                className="pointer-events-none absolute right-[3%] sm:right-[4%] top-[4%] z-20 h-[62%] w-[35%] object-contain drop-shadow-[0_20px_26px_rgba(0,0,0,0.62)]"
               />
-              <div className="absolute bottom-[9%] right-0 z-30 flex h-[34%] w-[34%] items-center justify-center overflow-hidden rounded-2xl border border-white/70 bg-slate-100 p-2 shadow-[0_22px_36px_rgba(0,0,0,0.42)] sm:rounded-3xl sm:p-3">
-                <Image
-                  src="/images/products/printers/hp-laserjet-printer.png"
-                  alt=""
-                  width={900}
-                  height={854}
-                  sizes="(min-width: 1024px) 230px, 34vw"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <span className="absolute right-[5%] top-[7%] z-30 hidden rounded-full border border-white/15 bg-slate-950/55 px-3 py-1.5 font-label text-label-sm text-blue-100 backdrop-blur sm:inline-flex">
+
+              {/* Printer (Lower-Right Transparent Cutout — no white card box) */}
+              <Image
+                src="/images/products/printers/hp-laserjet-printer.png"
+                alt=""
+                width={900}
+                height={854}
+                sizes="(min-width: 1024px) 220px, 32vw"
+                className="pointer-events-none absolute bottom-[6%] right-[1%] sm:right-[2%] z-30 h-[41%] w-[31%] object-contain object-bottom drop-shadow-[0_20px_24px_rgba(0,0,0,0.72)]"
+              />
+
+              {/* Floating Department Badges */}
+              <span className="pointer-events-none absolute left-[4%] top-[5%] z-30 hidden rounded-full border border-white/15 bg-slate-950/65 px-3 py-1 font-label text-label-sm text-blue-100 backdrop-blur-sm sm:inline-flex">
+                LAPTOPS
+              </span>
+              <span className="pointer-events-none absolute right-[4%] top-[1%] z-30 hidden rounded-full border border-white/15 bg-slate-950/65 px-3 py-1 font-label text-label-sm text-blue-100 backdrop-blur-sm sm:inline-flex">
                 SMARTPHONES
               </span>
-              <span className="absolute bottom-[2%] left-[10%] z-30 hidden rounded-full border border-white/15 bg-slate-950/55 px-3 py-1.5 font-label text-label-sm text-blue-100 backdrop-blur sm:inline-flex">
-                LAPTOPS
+              <span className="pointer-events-none absolute bottom-[1%] right-[6%] z-30 hidden rounded-full border border-white/15 bg-slate-950/65 px-3 py-1 font-label text-label-sm text-blue-100 backdrop-blur-sm sm:inline-flex">
+                PRINTERS
               </span>
             </div>
           </div>
