@@ -82,12 +82,12 @@ export function AdminShell({ user, children }: AdminShellProps) {
           onClick={() => setDrawerOpen(false)}
           className="flex items-center gap-2.5 pb-4 border-b border-light-primary-container"
         >
-          <div className="w-9 h-9 rounded-sm bg-light-surface-container-lowest p-0.5 relative overflow-hidden shrink-0">
+          <div className="w-10 h-10 rounded-full bg-white p-0.5 relative overflow-hidden shrink-0">
             <Image
-              src="/images/gadaa-logo.png"
+              src="/images/gadaa-emblem.png"
               alt="Gadaa Global Technologies"
               fill
-              sizes="36px"
+              sizes="40px"
               className="object-contain"
             />
           </div>

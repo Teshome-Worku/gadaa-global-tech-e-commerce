@@ -10,21 +10,21 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-light-primary-container">
           {/* Brand Summary */}
           <div className="flex flex-col gap-3">
-            <Link href="/" className="flex items-center gap-2.5 w-fit">
-              <div className="w-10 h-10 rounded-sm bg-light-surface-container-lowest p-0.5 relative overflow-hidden shrink-0">
+            <Link href="/" className="flex items-center gap-3 w-fit">
+              <div className="w-12 h-12 rounded-full bg-white p-0.5 relative overflow-hidden shrink-0">
                 <Image
-                  src="/images/gadaa-logo.png"
+                  src="/images/gadaa-emblem.png"
                   alt="Gadaa Global Technologies logo"
                   fill
-                  sizes="40px"
+                  sizes="48px"
                   className="object-contain"
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-headline text-title-md text-light-on-primary leading-tight">
+                <span className="font-headline text-title-md font-bold text-light-on-primary leading-tight">
                   {STORE_INFO.shortName}
                 </span>
-                <span className="font-label text-label-sm text-light-on-primary-container uppercase">
+                <span className="font-label text-label-sm font-semibold text-light-on-primary-container uppercase tracking-wider">
                   {STORE_INFO.code}
                 </span>
               </div>

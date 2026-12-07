@@ -127,23 +127,23 @@ export function Header() {
 
             <Link
               href="/"
-              className="flex items-center gap-2.5 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary rounded-sm"
+              className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary rounded-sm"
             >
-              <div className="w-9 h-9 md:w-11 md:h-11 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-0.5 relative overflow-hidden shrink-0">
+              <div className="w-11 h-11 md:w-14 md:h-14 rounded-full border border-light-outline-variant bg-white p-0.5 relative overflow-hidden shrink-0 shadow-sm">
                 <Image
-                  src="/images/gadaa-logo.png"
+                  src="/images/gadaa-emblem.png"
                   alt="Gadaa Global Technologies logo"
                   fill
-                  sizes="(max-width: 768px) 36px, 44px"
+                  sizes="(max-width: 768px) 44px, 56px"
                   className="object-contain"
                   priority
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-headline text-title-sm md:text-title-md text-light-primary leading-tight tracking-tight">
+                <span className="font-headline text-title-sm md:text-title-lg font-bold text-light-primary leading-tight tracking-tight">
                   {STORE_INFO.shortName}
                 </span>
-                <span className="font-label text-label-sm text-light-secondary uppercase tracking-wide">
+                <span className="font-label text-[11px] md:text-label-md font-semibold text-light-secondary uppercase tracking-wider leading-tight">
                   {STORE_INFO.code}
                 </span>
               </div>

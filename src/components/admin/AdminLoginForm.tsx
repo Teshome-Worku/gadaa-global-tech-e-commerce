@@ -82,18 +82,18 @@ export function AdminLoginForm() {
         </Link>
 
         <div className="inline-flex items-center gap-2 shrink-0">
-          <div className="w-7 h-7 rounded-sm bg-white p-0.5 relative overflow-hidden">
+          <div className="w-8 h-8 rounded-full bg-white p-0.5 relative overflow-hidden">
             <Image
-              src="/images/gadaa-logo.png"
+              src="/images/gadaa-emblem.png"
               alt="Gadaa Global Technologies"
               fill
-              sizes="28px"
+              sizes="32px"
               className="object-contain"
               priority
             />
           </div>
-          <span className="font-mono text-mono-sm text-white/90 tracking-wide">
-            |GGT|
+          <span className="font-label text-label-sm text-white/90 tracking-wider uppercase">
+            {STORE_INFO.code}
           </span>
         </div>
       </header>
@@ -116,12 +116,12 @@ export function AdminLoginForm() {
         <div className="relative z-10 flex flex-col justify-between p-8 xl:p-10 w-full">
           {/* Top-Left Brand Pill */}
           <div className="inline-flex items-center gap-3 self-start px-3.5 py-2 rounded-lg bg-[#141821]/90 backdrop-blur-md border border-white/15 shadow-card">
-            <div className="w-9 h-9 rounded-sm bg-white p-0.5 relative overflow-hidden shrink-0">
+            <div className="w-10 h-10 rounded-full bg-white p-0.5 relative overflow-hidden shrink-0">
               <Image
-                src="/images/gadaa-logo.png"
+                src="/images/gadaa-emblem.png"
                 alt="Gadaa Global Technologies logo"
                 fill
-                sizes="36px"
+                sizes="40px"
                 className="object-contain"
                 priority
               />
@@ -131,7 +131,7 @@ export function AdminLoginForm() {
                 {STORE_INFO.shortName}
               </span>
               <span className="font-label text-[10px] tracking-wider text-[#94A3B8] uppercase leading-tight">
-                TECHNOLOGIES |GGT|
+                {STORE_INFO.code}
               </span>
             </div>
           </div>
@@ -370,7 +370,7 @@ export function AdminLoginForm() {
 
         {/* Desktop Bottom Footer */}
         <footer className="hidden lg:flex items-center justify-between gap-4 pt-4 border-t border-white/5 text-body-sm text-[#6B7280]">
-          <span>{STORE_INFO.name} |GGT|</span>
+          <span>{STORE_INFO.name}</span>
           <span>Addis Ababa, Ethiopia</span>
         </footer>
       </main>

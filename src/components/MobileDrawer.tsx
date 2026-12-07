@@ -62,20 +62,20 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
           {/* Drawer Top Brand & Close Button */}
           <div className="px-4 py-3.5 bg-light-primary text-light-on-primary flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-sm bg-light-surface-container-lowest p-0.5 relative overflow-hidden shrink-0">
+              <div className="w-10 h-10 rounded-full bg-white p-0.5 relative overflow-hidden shrink-0">
                 <Image
-                  src="/images/gadaa-logo.png"
+                  src="/images/gadaa-emblem.png"
                   alt="Gadaa Global Technologies logo"
                   fill
-                  sizes="36px"
+                  sizes="40px"
                   className="object-contain"
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-headline text-title-sm text-light-on-primary leading-tight">
+                <span className="font-headline text-title-sm font-bold text-light-on-primary leading-tight">
                   {STORE_INFO.shortName}
                 </span>
-                <span className="font-label text-label-sm text-light-on-primary-container uppercase">
+                <span className="font-label text-label-sm font-semibold text-light-on-primary-container uppercase tracking-wider">
                   {STORE_INFO.code}
                 </span>
               </div>

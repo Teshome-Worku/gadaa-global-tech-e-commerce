@@ -135,7 +135,7 @@ export interface CatalogCategoryMeta {
 export const STORE_INFO = {
   name: "Gadaa Global Technologies",
   shortName: "GADAA GLOBAL",
-  code: "|GGT| Addis Ababa",
+  code: "TECHNOLOGIES",
   address: "Bole, Oromia Building, Ground Floor, Addis Ababa",
   shortAddress: "Bole, Oromia Building, Ground Floor",
   city: "Bole, Addis Ababa",
