@@ -275,7 +275,7 @@ export function AdminLoginForm() {
                     disabled={submitting}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@gadaatech.com"
+                    placeholder="Staff email address"
                     className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-white/10 bg-[#14171E] font-body text-body-md text-white placeholder:text-[#6B7280] focus:outline-none focus:border-[#0266FF] focus:ring-2 focus:ring-[#0266FF]/30 disabled:opacity-60 transition-colors"
                   />
                 </div>

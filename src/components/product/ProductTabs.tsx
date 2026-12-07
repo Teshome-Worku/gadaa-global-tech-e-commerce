@@ -358,10 +358,8 @@ export function ProductTabs({ product }: ProductTabsProps) {
             )}
 
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              Note: Product specifications, SKU identifiers, and ETB pricing on
-              this page represent illustrative catalog demonstration entries for
-              Gadaa Global Technologies and are subject to real-time in-store
-              verification.
+              Product details, pricing, and availability can change. Contact
+              the showroom for the latest information.
             </p>
           </div>
         )}

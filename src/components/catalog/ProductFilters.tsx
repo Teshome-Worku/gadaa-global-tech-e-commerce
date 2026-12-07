@@ -440,7 +440,7 @@ export function ProductFilters({
 
       {/* D. Availability Filter */}
       <FilterAccordion
-        title="Availability (Sample)"
+        title="Availability"
         activeCount={filters.availability.length}
       >
         <div className="flex flex-col gap-2">

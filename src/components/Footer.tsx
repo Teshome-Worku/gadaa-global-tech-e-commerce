@@ -154,10 +154,6 @@ export function Footer() {
             © {new Date().getFullYear()} Gadaa Global Technologies. Bole, Addis
             Ababa.
           </p>
-          <p>
-            Sample ETB pricing and stock indicators are illustrative and subject
-            to in-store confirmation.
-          </p>
         </div>
       </div>
     </footer>

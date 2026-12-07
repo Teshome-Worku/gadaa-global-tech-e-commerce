@@ -269,7 +269,7 @@ export function OrderConfirmationView({ order }: OrderConfirmationViewProps) {
                 </span>
               ) : (
                 <span className="font-label text-label-sm text-on-warning-container bg-warning-container/70 px-2 py-0.5 rounded-full">
-                  To be confirmed
+                  Quoted separately
                 </span>
               )}
             </div>

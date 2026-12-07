@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "All Products | Gadaa Global Technologies",
   description:
-    "Explore the complete Gadaa Global Technologies sample electronics catalog — smartphones, laptops, desktops, tablets, printers, cameras, and accessories with multi-facet filtering and ETB pricing.",
+    "Explore smartphones, laptops, desktops, tablets, printers, cameras, and accessories from Gadaa Global Technologies, with product search and filters.",
 };
 
 export default async function AllProductsPage() {

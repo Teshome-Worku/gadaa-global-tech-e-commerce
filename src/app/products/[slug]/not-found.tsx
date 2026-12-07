@@ -23,9 +23,8 @@ export default function ProductNotFoundPage() {
               We couldn&apos;t find that product
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              The product link you visited may be outdated or removed from our
-              sample catalog. Browse all available electronics or return to the
-              storefront.
+              The product link may be outdated, or the item may no longer be
+              available. Browse the catalog or return to the storefront.
             </p>
           </div>
 

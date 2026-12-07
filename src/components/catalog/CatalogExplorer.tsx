@@ -141,20 +141,19 @@ export function CatalogExplorer({
                 All Products
               </h1>
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm text-light-primary tabular-nums">
-                {totalMatching} / {initialProducts.length} matching sample items
+                {totalMatching} / {initialProducts.length} matching products
               </span>
             </div>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              Browse Gadaa Global Technologies&apos; demo electronics catalog
-              across smartphones, laptops, desktops, tablets, office printers,
-              cameras, and accessories.
+              Browse smartphones, laptops, desktops, tablets, office printers,
+              cameras, and accessories from Gadaa Global Technologies.
             </p>
           </div>
 
           <div className="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant/80 text-body-sm text-light-on-surface-variant shrink-0">
             <Info className="w-4 h-4 text-light-secondary shrink-0" aria-hidden="true" />
             <span>
-              Demo catalog • Confirm stock &amp; ETB pricing at{" "}
+              Prices and availability may change. Contact the Bole team for current details at{" "}
               <a
                 href={STORE_INFO.whatsappHref}
                 target="_blank"

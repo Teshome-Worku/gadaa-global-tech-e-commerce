@@ -22,8 +22,8 @@ export function EmptySearchResults({
         </h2>
         <p className="font-body text-body-md text-light-on-surface-variant">
           {searchQuery.trim()
-            ? `No sample products matched "${searchQuery.trim()}" with your current filters.`
-            : "No sample products match this combination of price, category, brand, or specification filters."}
+            ? `No products matched "${searchQuery.trim()}" with your current filters.`
+            : "No products match this combination of price, category, brand, or specification filters."}
         </p>
       </div>
       <button

@@ -962,10 +962,9 @@ export function CheckoutView() {
                       aria-hidden="true"
                     />
                     <p className="font-body text-body-sm">
-                      <strong>Delivery fee to be confirmed:</strong> No online
-                      delivery charge is added here. The Gadaa team will confirm
-                      the delivery fee and dispatch schedule with you by phone
-                      before sending your order.
+                      <strong>Delivery fee:</strong> This charge is not included
+                      in the total. The Gadaa team will share the fee and
+                      dispatch schedule with you by phone before dispatch.
                     </p>
                   </div>
                 </div>
@@ -1104,7 +1103,7 @@ export function CheckoutView() {
                     </span>
                     {fulfillmentMethod === "DELIVERY" && (
                       <span className="block font-body text-body-sm text-on-warning-container">
-                        + delivery fee to be confirmed
+                        + delivery fee quoted separately
                       </span>
                     )}
                   </div>
@@ -1292,7 +1291,7 @@ export function CheckoutView() {
                   </span>
                 ) : (
                   <span className="font-label text-label-sm text-on-warning-container bg-warning-container/70 px-2 py-0.5 rounded-full">
-                    To be confirmed
+                    Quoted separately
                   </span>
                 )}
               </div>

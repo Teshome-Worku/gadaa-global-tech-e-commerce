@@ -342,7 +342,7 @@ export function AdminOrderDetailView({
                     ? "Free"
                     : order.deliveryFeeConfirmed && order.deliveryFee !== null
                     ? formatEtbExact(order.deliveryFee)
-                    : "To be confirmed"}
+                    : "Awaiting quote"}
                 </span>
               </div>
               <div className="pt-2 border-t border-light-outline-variant flex justify-between items-baseline">

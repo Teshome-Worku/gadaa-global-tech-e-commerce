@@ -96,11 +96,11 @@ export function formatTelegramOrderMessage(
     const deliveryText =
       order.deliveryFeeConfirmed && order.deliveryFee !== null
         ? formatEtbExact(order.deliveryFee)
-        : "To be confirmed";
+        : "Awaiting quote";
     lines.push(`<b>Delivery:</b> ${deliveryText}`);
     lines.push(
       `<b>Total:</b> ${formatEtbExact(order.total)}${
-        order.deliveryFeeConfirmed ? "" : " (+ delivery fee to be confirmed)"
+        order.deliveryFeeConfirmed ? "" : " (delivery fee quoted separately)"
       }`
     );
     lines.push("<b>Fulfillment:</b> Delivery");
