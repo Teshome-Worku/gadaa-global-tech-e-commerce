@@ -18,7 +18,7 @@ import { STORE_INFO } from "@/lib/types/catalog";
 export const metadata: Metadata = {
   title: "Contact Gadaa Global Technologies | Customer Support",
   description:
-    "Contact Gadaa Global Technologies in Bole, Addis Ababa by phone or WhatsApp, or get directions to the showroom.",
+    "Contact Gadaa Global Technologies in Bole Medanialem, Addis Ababa by phone or WhatsApp, or get directions to the showroom.",
 };
 
 const phoneHref = (phone: string) =>
@@ -168,7 +168,7 @@ export default function ContactPage() {
             <div className="relative min-h-[240px] overflow-hidden rounded-2xl border border-light-outline-variant bg-slate-900 sm:min-h-[300px]">
               <Image
                 src="/images/gadaa-storefront.png"
-                alt="The Gadaa Global Technologies storefront in Bole"
+                alt="The Gadaa Global Technologies storefront in Bole Medanialem, Addis Ababa"
                 fill
                 sizes="(min-width: 1024px) 400px, 100vw"
                 className="object-cover object-center"
@@ -176,7 +176,7 @@ export default function ContactPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
                 <p className="font-label text-label-sm uppercase tracking-wider text-blue-200">
-                  Bole, Addis Ababa
+                  Bole Medanialem, Addis Ababa
                 </p>
                 <h3 className="mt-1 font-headline text-title-lg font-semibold">
                   Come by the showroom
