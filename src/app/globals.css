@@ -82,24 +82,3 @@
   outline: 2px solid #0266ff;
   outline-offset: 2px;
 }
-
-@keyframes hero-background-drift {
-  from {
-    transform: scale(1.02);
-  }
-  to {
-    transform: scale(1.1);
-  }
-}
-
-.hero-background-image {
-  transform-origin: center;
-  animation: hero-background-drift 13s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-background-image {
-    animation: none;
-  }
-}
