@@ -131,10 +131,10 @@ export function AdminOrdersView({
   return (
     <div className="flex flex-col gap-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-light-outline-variant">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="font-headline text-headline-md text-light-on-surface">
+            <h1 className="font-headline text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Order Management
             </h1>
             <span className="inline-flex px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm text-light-primary tabular-nums">
@@ -142,7 +142,7 @@ export function AdminOrdersView({
             </span>
             {loading && <CircularSpinner size="xs" label="Refreshing orders" />}
           </div>
-          <p className="font-body text-body-md text-light-on-surface-variant">
+          <p className="mt-1 font-body text-sm text-slate-500">
             Search, filter, review, and update customer orders across the
             fulfillment lifecycle.
           </p>
@@ -162,10 +162,14 @@ export function AdminOrdersView({
         </button>
       </div>
 
+      <section aria-label="Order status summary" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+        {[{ key: "ALL", label: "Total orders", value: Object.values(data.statusCounts).reduce((sum, count) => sum + count, 0), icon: Package }, { key: "PENDING_CONFIRMATION", label: "Pending confirmation", value: data.statusCounts.PENDING_CONFIRMATION ?? 0, icon: RefreshCw }, { key: "PROCESSING", label: "Processing", value: data.statusCounts.PROCESSING ?? 0, icon: Filter }, { key: "COMPLETED", label: "Completed", value: data.statusCounts.COMPLETED ?? 0, icon: Eye }, { key: "CANCELLED", label: "Cancelled", value: data.statusCounts.CANCELLED ?? 0, icon: X }].map((item) => <button key={item.key} type="button" onClick={() => applyFilterPatch({ status: item.key })} className="rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-blue-300"><div className="flex items-center justify-between gap-2"><span className="text-xs font-medium text-slate-500">{item.label}</span><item.icon className="h-4 w-4 text-blue-600"/></div><p className="mt-2 text-2xl font-bold tabular-nums text-slate-900">{item.value}</p></button>)}
+      </section>
+
       {/* Filters & Search */}
       <section
         aria-label="Order filters"
-        className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3"
+        className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col gap-3"
       >
         <form
           onSubmit={handleSearchSubmit}
@@ -334,10 +338,10 @@ export function AdminOrdersView({
       {/* Desktop Table */}
       {!loading && data.items.length > 0 && (
         <>
-          <div className="hidden md:block rounded border border-light-outline-variant bg-light-surface-container-lowest overflow-x-auto">
+          <div className="hidden md:block rounded-xl border border-slate-200 bg-white shadow-sm overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant uppercase">
+                <tr className="border-b border-slate-200 bg-slate-50 font-label text-label-sm text-slate-500 uppercase">
                   <th className="py-3 px-4">Order</th>
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Date</th>
@@ -349,7 +353,7 @@ export function AdminOrdersView({
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-light-surface-container font-body text-body-sm">
+              <tbody className="divide-y divide-slate-100 font-body text-body-sm">
                 {data.items.map((order) => (
                   <tr
                     key={order.id}

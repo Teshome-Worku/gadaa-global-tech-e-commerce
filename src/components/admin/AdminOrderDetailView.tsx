@@ -238,7 +238,7 @@ export function AdminOrderDetailView({
   return (
     <div className="flex flex-col gap-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-light-outline-variant">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <Link
             href="/admin/orders"
@@ -248,7 +248,7 @@ export function AdminOrderDetailView({
             <span>Back to Orders</span>
           </Link>
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="font-mono text-headline-md text-light-primary font-semibold">
+            <h1 className="font-mono text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               #{order.orderNumber}
             </h1>
             <span
@@ -318,7 +318,7 @@ export function AdminOrderDetailView({
         {/* Left: Items + Audit History */}
         <div className="lg:col-span-7 flex flex-col gap-6">
           {/* Ordered Items */}
-          <section className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-4">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4">
             <div className="flex items-center justify-between pb-3 border-b border-light-surface-container">
               <div className="flex items-center gap-2">
                 <Package className="w-5 h-5 text-light-secondary" aria-hidden="true" />
@@ -416,7 +416,7 @@ export function AdminOrderDetailView({
           </section>
 
           {/* Status History */}
-          <section className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-4">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4">
             <div className="flex items-center gap-2 pb-3 border-b border-light-surface-container">
               <History className="w-5 h-5 text-light-secondary" aria-hidden="true" />
               <h2 className="font-headline text-title-md text-light-on-surface">
@@ -459,7 +459,7 @@ export function AdminOrderDetailView({
 
           {/* Linked Stock Movements */}
           {order.stockMovements.length > 0 && (
-            <section className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-4">
+            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4">
               <h2 className="font-headline text-title-md text-light-on-surface pb-3 border-b border-light-surface-container">
                 Inventory Movements for This Order
               </h2>
@@ -488,7 +488,7 @@ export function AdminOrderDetailView({
         {/* Right: Customer Details + Status & Payment Controls */}
         <aside className="lg:col-span-5 flex flex-col gap-5">
           {/* Customer & Fulfillment Info */}
-          <section className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-3">
             <h2 className="font-headline text-title-md text-light-on-surface pb-2 border-b border-light-surface-container">
               Customer &amp; Fulfillment
             </h2>
@@ -553,7 +553,7 @@ export function AdminOrderDetailView({
           </section>
 
           {/* Order Status Update */}
-          <section className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-3">
             <div className="flex items-center gap-2 pb-2 border-b border-light-surface-container">
               <Clock className="w-4 h-4 text-light-secondary" aria-hidden="true" />
               <h2 className="font-headline text-title-md text-light-on-surface">

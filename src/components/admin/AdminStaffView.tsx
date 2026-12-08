@@ -124,18 +124,22 @@ export function AdminStaffView({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="pb-4 border-b border-light-outline-variant">
+      <div>
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-light-secondary" aria-hidden="true" />
-          <h1 className="font-headline text-headline-md text-light-on-surface">
-            Staff &amp; Administrator Access
+          <h1 className="font-headline text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Staff Access
           </h1>
         </div>
-        <p className="font-body text-body-md text-light-on-surface-variant mt-1">
+        <p className="mt-1 font-body text-sm text-slate-500">
           Administrator-only provisioning and access management. No public
           registration exists.
         </p>
       </div>
+
+      <section aria-label="Staff account summary" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[{label:"Total staff",value:users.length,style:"text-blue-600 bg-blue-50"},{label:"Active",value:users.filter((u)=>u.isActive).length,style:"text-emerald-600 bg-emerald-50"},{label:"Inactive",value:users.filter((u)=>!u.isActive).length,style:"text-amber-600 bg-amber-50"},{label:"Administrators",value:users.filter((u)=>u.role === "ADMIN").length,style:"text-violet-600 bg-violet-50"}].map((card)=><article key={card.label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><p className="text-xs font-medium text-slate-500">{card.label}</p><p className={`mt-2 inline-flex min-w-10 items-center justify-center rounded-lg px-2 py-1 text-2xl font-bold tabular-nums ${card.style}`}>{card.value}</p></article>)}
+      </section>
 
       {feedback && (
         <div
@@ -157,7 +161,7 @@ export function AdminStaffView({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Existing Staff List */}
-        <section className="lg:col-span-7 rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-4">
+        <section className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4">
           <h2 className="font-headline text-title-md text-light-on-surface pb-2 border-b border-light-surface-container">
             Authorized Accounts ({users.length})
           </h2>
@@ -221,7 +225,7 @@ export function AdminStaffView({
         {/* Add Staff Form */}
         <form
           onSubmit={handleCreate}
-          className="lg:col-span-5 rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-4"
+          className="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4"
         >
           <div className="flex items-center gap-2 pb-2 border-b border-light-surface-container">
             <UserPlus className="w-4 h-4 text-light-secondary" aria-hidden="true" />

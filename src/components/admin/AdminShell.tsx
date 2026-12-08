@@ -4,245 +4,48 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  Boxes,
-  ExternalLink,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Package,
-  ShieldCheck,
-  Users,
-  X,
-} from "lucide-react";
+import { Boxes, ExternalLink, LayoutDashboard, LogOut, Menu, Package, ShieldCheck, Users, X, ChevronLeft, ChevronRight } from "lucide-react";
 import type { AuthenticatedStaffUser } from "@/lib/auth/adminAuth";
 import { CircularSpinner } from "@/components/ui/LoadingIndicators";
 
-interface AdminShellProps {
-  user: AuthenticatedStaffUser;
-  children: React.ReactNode;
-}
-
-export function AdminShell({ user, children }: AdminShellProps) {
+export function AdminShell({ user, children }: { user: AuthenticatedStaffUser; children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-
   const navItems = [
-    {
-      href: "/admin",
-      label: "Dashboard",
-      icon: LayoutDashboard,
-      active: pathname === "/admin",
-    },
-    {
-      href: "/admin/orders",
-      label: "Orders",
-      icon: Package,
-      active: pathname?.startsWith("/admin/orders"),
-    },
-    {
-      href: "/admin/inventory",
-      label: "Inventory",
-      icon: Boxes,
-      active: pathname?.startsWith("/admin/inventory"),
-    },
-    ...(user.role === "ADMIN"
-      ? [
-          {
-            href: "/admin/staff",
-            label: "Staff Access",
-            icon: Users,
-            active: pathname?.startsWith("/admin/staff"),
-          },
-        ]
-      : []),
+    { href: "/admin", label: "Dashboard", icon: LayoutDashboard, active: pathname === "/admin" },
+    { href: "/admin/orders", label: "Orders", icon: Package, active: pathname?.startsWith("/admin/orders") },
+    { href: "/admin/inventory", label: "Inventory", icon: Boxes, active: pathname?.startsWith("/admin/inventory") },
+    ...(user.role === "ADMIN" ? [{ href: "/admin/staff", label: "Staff Access", icon: Users, active: pathname?.startsWith("/admin/staff") }] : []),
   ];
-
   const handleLogout = async () => {
     if (loggingOut) return;
     setLoggingOut(true);
-    try {
-      await fetch("/api/admin/auth/logout", {
-        method: "POST",
-        cache: "no-store",
-      });
-    } finally {
-      router.replace("/admin/login");
-      router.refresh();
-    }
+    try { await fetch("/api/admin/auth/logout", { method: "POST", cache: "no-store" }); }
+    finally { router.replace("/admin/login"); router.refresh(); }
   };
-
-  const sidebarContent = (
-    <div className="flex flex-col h-full justify-between p-4 gap-6">
-      <div className="flex flex-col gap-6">
-        <Link
-          href="/admin"
-          onClick={() => setDrawerOpen(false)}
-          className="flex items-center gap-2.5 pb-4 border-b border-light-primary-container"
-        >
-          <div className="w-10 h-10 rounded-full bg-white p-0.5 relative overflow-hidden shrink-0">
-            <Image
-              src="/images/gadaa-emblem.png"
-              alt="Gadaa Global Technologies"
-              fill
-              sizes="40px"
-              className="object-contain"
-            />
-          </div>
-          <div className="min-w-0">
-            <p className="font-headline text-title-sm text-light-on-primary truncate">
-              GADAA OPS
-            </p>
-            <p className="font-label text-[11px] text-light-on-primary-container uppercase tracking-wider">
-              Business Portal
-            </p>
-          </div>
-        </Link>
-
-        <nav aria-label="Admin Navigation" className="flex flex-col gap-1.5">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setDrawerOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors ${
-                  item.active
-                    ? "bg-light-secondary text-light-on-secondary"
-                    : "text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary"
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
+  const sidebar = (mobile = false) => <div className="flex h-full flex-col px-3 py-5">
+    <Link href="/admin" onClick={() => setDrawerOpen(false)} className={`mb-8 flex items-center gap-3 px-2 ${collapsed && !mobile ? "justify-center" : ""}`}>
+      <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white p-0.5"><Image src="/images/gadaa-emblem.png" alt="Gadaa Global Technologies" fill sizes="40px" className="object-contain"/></span>
+      {(!collapsed || mobile) && <span className="min-w-0"><span className="block text-sm font-bold tracking-wide text-white">GADAA</span><span className="block text-[10px] uppercase tracking-[.18em] text-slate-400">Global Technologies</span></span>}
+    </Link>
+    <nav aria-label="Admin navigation" className="space-y-1">{navItems.map(({ href, label, icon: Icon, active }) => <Link key={href} href={href} onClick={() => setDrawerOpen(false)} title={collapsed && !mobile ? label : undefined} aria-current={active ? "page" : undefined} className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${collapsed && !mobile ? "justify-center" : ""} ${active ? "bg-blue-600 text-white shadow-sm shadow-blue-950/30" : "text-slate-300 hover:bg-white/10 hover:text-white"}`}><Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true"/>{(!collapsed || mobile) && <span>{label}</span>}</Link>)}</nav>
+    <div className="mt-auto space-y-3 border-t border-white/10 pt-4">
+      <div className={`rounded-lg border border-white/10 bg-white/5 p-3 ${collapsed && !mobile ? "flex justify-center" : ""}`}>
+        <div className="flex min-w-0 items-center gap-2.5"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-500/20 text-sm font-semibold text-blue-200">{user.name.split(/\s+/).map((v)=>v[0]).slice(0,2).join("").toUpperCase()}</span>{(!collapsed || mobile) && <span className="min-w-0"><span className="block truncate text-xs font-semibold text-white">{user.name}</span><span className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-400"><ShieldCheck className="h-3 w-3"/>{user.role === "ADMIN" ? "Administrator" : "Staff"}</span></span>}</div>
+        {(!collapsed || mobile) && <p className="mt-2 truncate text-[11px] text-slate-400">{user.email}</p>}
       </div>
-
-      <div className="flex flex-col gap-3 pt-4 border-t border-light-primary-container">
-        <div className="rounded bg-light-primary-container/80 p-3 flex flex-col gap-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-label text-label-md text-light-on-primary truncate">
-              {user.name}
-            </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-secondary/30 text-light-on-primary font-label text-[10px] uppercase">
-              <ShieldCheck className="w-3 h-3" aria-hidden="true" />
-              {user.role}
-            </span>
-          </div>
-          <span className="font-body text-body-sm text-light-on-primary-container truncate">
-            {user.email}
-          </span>
-        </div>
-
-        <Link
-          href="/"
-          className="flex items-center justify-center gap-2 px-3 py-2 rounded border border-light-primary-container text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors"
-        >
-          <ExternalLink className="w-4 h-4" aria-hidden="true" />
-          <span>Public Storefront</span>
-        </Link>
-
-        <button
-          type="button"
-          onClick={handleLogout}
-          disabled={loggingOut}
-          className="flex items-center justify-center gap-2 px-3 py-2 rounded bg-light-error/90 hover:bg-light-error disabled:opacity-60 text-light-on-error font-label text-label-md transition-colors"
-        >
-          {loggingOut ? (
-            <>
-              <CircularSpinner size="xs" label="Signing out" />
-              <span>Signing Out...</span>
-            </>
-          ) : (
-            <>
-              <LogOut className="w-4 h-4" aria-hidden="true" />
-              <span>Sign Out</span>
-            </>
-          )}
-        </button>
-      </div>
+      <Link href="/" onClick={() => setDrawerOpen(false)} title={collapsed && !mobile ? "Public storefront" : undefined} className={`flex items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white ${collapsed && !mobile ? "px-0" : ""}`}><ExternalLink className="h-4 w-4"/>{(!collapsed || mobile) && "Public Storefront"}</Link>
+      <button type="button" onClick={handleLogout} disabled={loggingOut} title={collapsed && !mobile ? "Sign out" : undefined} className={`flex w-full items-center justify-center gap-2 rounded-lg border border-rose-400/25 px-3 py-2.5 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/10 disabled:opacity-60 ${collapsed && !mobile ? "px-0" : ""}`}>{loggingOut ? <CircularSpinner size="xs" label="Signing out"/> : <LogOut className="h-4 w-4"/>}{(!collapsed || mobile) && (loggingOut ? "Signing out…" : "Sign out")}</button>
     </div>
-  );
-
-  return (
-    <div className="min-h-screen bg-light-surface text-light-on-surface flex flex-col lg:flex-row">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 bg-light-primary text-light-on-primary border-r border-light-primary-container sticky top-0 h-screen">
-        {sidebarContent}
-      </aside>
-
-      {/* Mobile Header */}
-      <header className="lg:hidden sticky top-0 z-30 bg-light-primary text-light-on-primary border-b border-light-primary-container px-4 py-3 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Open admin menu"
-            className="w-9 h-9 rounded border border-light-primary-container inline-flex items-center justify-center text-light-on-primary hover:bg-light-primary-container"
-          >
-            <Menu className="w-5 h-5" aria-hidden="true" />
-          </button>
-          <div className="min-w-0">
-            <p className="font-headline text-title-sm text-light-on-primary truncate">
-              Gadaa Operations
-            </p>
-            <p className="font-label text-[11px] text-light-on-primary-container truncate">
-              {user.name} ({user.role})
-            </p>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleLogout}
-          disabled={loggingOut}
-          aria-label="Sign out"
-          className="px-2.5 py-1.5 rounded border border-light-primary-container text-light-on-primary-container hover:text-light-on-primary font-label text-label-sm inline-flex items-center gap-1.5 shrink-0"
-        >
-          {loggingOut ? (
-            <CircularSpinner size="xs" label="Signing out" />
-          ) : (
-            <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-          )}
-          <span>Sign Out</span>
-        </button>
-      </header>
-
-      {/* Mobile Drawer */}
-      {drawerOpen && (
-        <div
-          className="lg:hidden fixed inset-0 z-50 flex"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Admin navigation menu"
-        >
-          <div
-            className="fixed inset-0 bg-black/50"
-            onClick={() => setDrawerOpen(false)}
-          />
-          <div className="relative w-72 max-w-[85vw] bg-light-primary text-light-on-primary h-full flex flex-col">
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(false)}
-              aria-label="Close admin menu"
-              className="absolute top-3 right-3 w-8 h-8 rounded border border-light-primary-container inline-flex items-center justify-center text-light-on-primary"
-            >
-              <X className="w-4 h-4" aria-hidden="true" />
-            </button>
-            {sidebarContent}
-          </div>
-        </div>
-      )}
-
-      {/* Main Content */}
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
-        {children}
-      </main>
-    </div>
-  );
+    {!mobile && <button type="button" onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} className="absolute -right-3 top-16 hidden h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm hover:text-blue-700 lg:flex">{collapsed ? <ChevronRight className="h-4 w-4"/> : <ChevronLeft className="h-4 w-4"/>}</button>}
+  </div>;
+  return <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
+    <aside className={`relative sticky top-0 hidden h-screen shrink-0 bg-[#071a35] transition-[width] duration-200 lg:block ${collapsed ? "w-[76px]" : "w-64"}`}>{sidebar()}</aside>
+    <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden"><div className="flex min-w-0 items-center gap-3"><button type="button" onClick={()=>setDrawerOpen(true)} aria-label="Open admin menu" className="rounded-lg border border-slate-200 p-2 text-slate-700"><Menu className="h-5 w-5"/></button><span className="truncate text-sm font-semibold">Gadaa Operations</span></div><button type="button" onClick={handleLogout} disabled={loggingOut} aria-label="Sign out" className="rounded-lg p-2 text-slate-600">{loggingOut ? <CircularSpinner size="xs" label="Signing out"/> : <LogOut className="h-4 w-4"/>}</button></header>
+    {drawerOpen && <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Admin navigation menu"><button type="button" aria-label="Close menu" className="absolute inset-0 bg-slate-950/50" onClick={()=>setDrawerOpen(false)}/><aside className="relative h-full w-72 max-w-[85vw] bg-[#071a35]">{sidebar(true)}<button type="button" onClick={()=>setDrawerOpen(false)} aria-label="Close admin menu" className="absolute right-3 top-3 rounded-md p-1.5 text-slate-400 hover:text-white"><X className="h-4 w-4"/></button></aside></div>}
+    <main className="min-w-0 flex-1 p-4 sm:p-6 xl:p-8"><div className="mx-auto w-full max-w-[1500px]">{children}</div></main>
+  </div>;
 }

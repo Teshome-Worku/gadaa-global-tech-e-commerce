@@ -11,6 +11,7 @@ export interface AdminDashboardMetrics {
     readyOrOutForDelivery: number;
     completed: number;
     cancelled: number;
+    totalOrderValue: string;
   };
   inventory: {
     totalProducts: number;
@@ -46,6 +47,12 @@ export interface AdminDashboardMetrics {
   }>;
 }
 
+export interface AdminOrderTrendPoint {
+  date: string;
+  count: number;
+  orderValue: string;
+}
+
 export async function getAdminDashboardMetrics(): Promise<AdminDashboardMetrics> {
   if (!isDatabaseConfigured()) {
     throw new Error("Database connection is not configured.");
@@ -53,11 +60,12 @@ export async function getAdminDashboardMetrics(): Promise<AdminDashboardMetrics>
 
   const prisma = getPrismaClient();
 
-  const [orderStatusGroups, inventoryRows, recentOrders] = await Promise.all([
+  const [orderStatusGroups, orderValue, inventoryRows, recentOrders] = await Promise.all([
     prisma.order.groupBy({
       by: ["status"],
       _count: { _all: true },
     }),
+    prisma.order.aggregate({ _sum: { total: true } }),
     prisma.product.findMany({
       select: {
         id: true,
@@ -175,6 +183,7 @@ export async function getAdminDashboardMetrics(): Promise<AdminDashboardMetrics>
         (countByStatus.get(OrderStatus.OUT_FOR_DELIVERY) ?? 0),
       completed: countByStatus.get(OrderStatus.COMPLETED) ?? 0,
       cancelled: countByStatus.get(OrderStatus.CANCELLED) ?? 0,
+      totalOrderValue: orderValue._sum.total?.toFixed(2) ?? "0.00",
     },
     inventory: {
       totalProducts: inventoryRows.length,
@@ -197,4 +206,30 @@ export async function getAdminDashboardMetrics(): Promise<AdminDashboardMetrics>
     })),
     attentionProducts: attentionProducts.slice(0, 8),
   };
+}
+
+export async function getAdminOrderTrend(range: "7" | "30" | "90" | "all") {
+  if (!isDatabaseConfigured()) throw new Error("Database connection is not configured.");
+  const prisma = getPrismaClient();
+  const rows = range === "all"
+    ? await prisma.$queryRaw<Array<{ day: string; count: bigint; orderValue: string }>>`
+        WITH bounds AS (SELECT COALESCE(MIN(DATE("createdAt")), CURRENT_DATE) AS first_day FROM "Order")
+        SELECT TO_CHAR(d.day::date, 'YYYY-MM-DD') AS day, COUNT(o.id)::bigint AS count,
+               COALESCE(SUM(o.total), 0)::text AS "orderValue"
+        FROM bounds b
+        CROSS JOIN LATERAL generate_series(b.first_day::timestamp, CURRENT_DATE::timestamp, INTERVAL '1 day') AS d(day)
+        LEFT JOIN "Order" o ON DATE(o."createdAt") = d.day::date
+        WHERE EXISTS (SELECT 1 FROM "Order")
+        GROUP BY d.day ORDER BY d.day ASC`
+    : await prisma.$queryRaw<Array<{ day: string; count: bigint; orderValue: string }>>`
+        SELECT TO_CHAR(d.day::date, 'YYYY-MM-DD') AS day, COUNT(o.id)::bigint AS count,
+               COALESCE(SUM(o.total), 0)::text AS "orderValue"
+        FROM generate_series((CURRENT_DATE - ((${Number(range)} - 1) * INTERVAL '1 day'))::timestamp, CURRENT_DATE::timestamp, INTERVAL '1 day') AS d(day)
+        LEFT JOIN "Order" o ON DATE(o."createdAt") = d.day::date
+        GROUP BY d.day ORDER BY d.day ASC`;
+  return rows.map((row) => ({
+    date: row.day,
+    count: Number(row.count),
+    orderValue: row.orderValue,
+  }));
 }

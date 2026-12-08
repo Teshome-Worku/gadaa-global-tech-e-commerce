@@ -325,12 +325,12 @@ export function AdminInventoryView({
   return (
     <div className="flex flex-col gap-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-light-outline-variant">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="font-headline text-headline-md text-light-on-surface">
-            Inventory Operations
+          <h1 className="font-headline text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Inventory Management
           </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">
+          <p className="mt-1 font-body text-sm text-slate-500">
             Monitor live stock levels, configurable low-stock alerts, manual
             adjustments, and stock movement history.
           </p>
@@ -385,16 +385,16 @@ export function AdminInventoryView({
                 setActiveTab("stock");
                 applyFilterPatch({ stockStatus: card.key });
               }}
-              className={`text-left rounded border p-3.5 transition-colors ${
+              className={`text-left rounded-xl border p-4 shadow-sm transition-colors ${
                 active
-                  ? "border-light-secondary bg-light-surface-container-low ring-1 ring-light-secondary"
-                  : "border-light-outline-variant bg-light-surface-container-lowest hover:border-light-secondary"
+                  ? "border-blue-300 bg-blue-50 ring-1 ring-blue-200"
+                  : "border-slate-200 bg-white hover:border-blue-300"
               }`}
             >
-              <p className="font-label text-label-sm text-light-on-surface-variant">
+              <p className="font-label text-xs font-medium text-slate-500">
                 {card.label}
               </p>
-              <p className="font-mono text-title-lg font-semibold text-light-primary tabular-nums mt-1">
+              <p className="font-mono mt-1 text-2xl font-bold tabular-nums text-slate-900">
                 {card.value}
               </p>
             </button>
@@ -432,7 +432,7 @@ export function AdminInventoryView({
       {activeTab === "stock" ? (
         <>
           {/* Filters */}
-          <section className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+          <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col gap-3">
             <form
               onSubmit={handleSearch}
               className="flex flex-col sm:flex-row gap-2.5"
@@ -521,7 +521,7 @@ export function AdminInventoryView({
           ) : (
             <>
               {/* Desktop Table */}
-              <div className="hidden md:block rounded border border-light-outline-variant bg-light-surface-container-lowest overflow-x-auto">
+          <div className="hidden md:block rounded-xl border border-slate-200 bg-white shadow-sm overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant uppercase">

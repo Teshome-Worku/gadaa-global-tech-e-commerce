@@ -46,6 +46,7 @@ export interface AdminOrdersListResult {
   page: number;
   limit: number;
   totalPages: number;
+  statusCounts: Record<string, number>;
 }
 
 export interface AdminOrderDetailView {
@@ -180,7 +181,7 @@ export async function listAdminOrders(
 
   const skip = (query.page - 1) * query.limit;
 
-  const [total, rows] = await prisma.$transaction([
+  const [total, rows, statusGroups] = await prisma.$transaction([
     prisma.order.count({ where }),
     prisma.order.findMany({
       where,
@@ -203,6 +204,7 @@ export async function listAdminOrders(
         items: { select: { quantity: true } },
       },
     }),
+    prisma.order.groupBy({ by: ["status"], orderBy: { status: "asc" }, _count: { _all: true } }),
   ]);
 
   const totalPages = Math.max(1, Math.ceil(total / query.limit));
@@ -228,6 +230,7 @@ export async function listAdminOrders(
     page: query.page,
     limit: query.limit,
     totalPages,
+    statusCounts: Object.fromEntries(statusGroups.map((group) => [group.status, typeof group._count === "object" ? group._count._all ?? 0 : 0])),
   };
 }
 
