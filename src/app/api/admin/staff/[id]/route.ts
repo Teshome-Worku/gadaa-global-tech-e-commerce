@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminApiSession } from "@/lib/auth/adminAuth";
 import { AdminOperationError } from "@/lib/services/admin/adminErrors";
-import { setStaffUserActive } from "@/lib/services/admin/adminStaffService";
+import { setStaffUserActive, setStaffUserRole } from "@/lib/services/admin/adminStaffService";
 import { TOGGLE_STAFF_ACTIVE_SCHEMA } from "@/lib/validation/admin";
+import { UPDATE_STAFF_ROLE_SCHEMA } from "@/lib/validation/admin";
 
 export async function PATCH(
   request: NextRequest,
@@ -19,6 +20,13 @@ export async function PATCH(
         { error: "Request body must be a JSON object." },
         { status: 400, headers: { "Cache-Control": "no-store" } }
       );
+    }
+
+    if (typeof body.role === "string") {
+      const parsedRole = UPDATE_STAFF_ROLE_SCHEMA.safeParse(body);
+      if (!parsedRole.success) return NextResponse.json({ error: "Invalid staff role." }, { status: 400, headers: { "Cache-Control": "no-store" } });
+      const user = await setStaffUserRole({ targetUserId: id, actorUserId: auth.session.user.id, role: parsedRole.data.role });
+      return NextResponse.json({ user }, { status: 200, headers: { "Cache-Control": "no-store" } });
     }
 
     const parsed = TOGGLE_STAFF_ACTIVE_SCHEMA.safeParse(body);

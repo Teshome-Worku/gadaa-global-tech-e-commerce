@@ -31,6 +31,7 @@ export type StaffUserMinAggregateOutputType = {
   role: $Enums.StaffRole | null
   passwordHash: string | null
   isActive: boolean | null
+  supabaseUserId: string | null
   lastLoginAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -43,6 +44,7 @@ export type StaffUserMaxAggregateOutputType = {
   role: $Enums.StaffRole | null
   passwordHash: string | null
   isActive: boolean | null
+  supabaseUserId: string | null
   lastLoginAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -55,6 +57,7 @@ export type StaffUserCountAggregateOutputType = {
   role: number
   passwordHash: number
   isActive: number
+  supabaseUserId: number
   lastLoginAt: number
   createdAt: number
   updatedAt: number
@@ -69,6 +72,7 @@ export type StaffUserMinAggregateInputType = {
   role?: true
   passwordHash?: true
   isActive?: true
+  supabaseUserId?: true
   lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
@@ -81,6 +85,7 @@ export type StaffUserMaxAggregateInputType = {
   role?: true
   passwordHash?: true
   isActive?: true
+  supabaseUserId?: true
   lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
@@ -93,6 +98,7 @@ export type StaffUserCountAggregateInputType = {
   role?: true
   passwordHash?: true
   isActive?: true
+  supabaseUserId?: true
   lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
@@ -178,6 +184,7 @@ export type StaffUserGroupByOutputType = {
   role: $Enums.StaffRole
   passwordHash: string
   isActive: boolean
+  supabaseUserId: string | null
   lastLoginAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -211,6 +218,7 @@ export type StaffUserWhereInput = {
   role?: Prisma.EnumStaffRoleFilter<"StaffUser"> | $Enums.StaffRole
   passwordHash?: Prisma.StringFilter<"StaffUser"> | string
   isActive?: Prisma.BoolFilter<"StaffUser"> | boolean
+  supabaseUserId?: Prisma.StringNullableFilter<"StaffUser"> | string | null
   lastLoginAt?: Prisma.DateTimeNullableFilter<"StaffUser"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"StaffUser"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StaffUser"> | Date | string
@@ -226,6 +234,7 @@ export type StaffUserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  supabaseUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -237,6 +246,7 @@ export type StaffUserOrderByWithRelationInput = {
 export type StaffUserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   email?: string
+  supabaseUserId?: string
   AND?: Prisma.StaffUserWhereInput | Prisma.StaffUserWhereInput[]
   OR?: Prisma.StaffUserWhereInput[]
   NOT?: Prisma.StaffUserWhereInput | Prisma.StaffUserWhereInput[]
@@ -250,7 +260,7 @@ export type StaffUserWhereUniqueInput = Prisma.AtLeast<{
   sessions?: Prisma.StaffSessionListRelationFilter
   statusChanges?: Prisma.OrderStatusHistoryListRelationFilter
   stockMovements?: Prisma.StockMovementListRelationFilter
-}, "id" | "email">
+}, "id" | "email" | "supabaseUserId">
 
 export type StaffUserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -259,6 +269,7 @@ export type StaffUserOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  supabaseUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -277,6 +288,7 @@ export type StaffUserScalarWhereWithAggregatesInput = {
   role?: Prisma.EnumStaffRoleWithAggregatesFilter<"StaffUser"> | $Enums.StaffRole
   passwordHash?: Prisma.StringWithAggregatesFilter<"StaffUser"> | string
   isActive?: Prisma.BoolWithAggregatesFilter<"StaffUser"> | boolean
+  supabaseUserId?: Prisma.StringNullableWithAggregatesFilter<"StaffUser"> | string | null
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StaffUser"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StaffUser"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"StaffUser"> | Date | string
@@ -289,6 +301,7 @@ export type StaffUserCreateInput = {
   role?: $Enums.StaffRole
   passwordHash: string
   isActive?: boolean
+  supabaseUserId?: string | null
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -304,6 +317,7 @@ export type StaffUserUncheckedCreateInput = {
   role?: $Enums.StaffRole
   passwordHash: string
   isActive?: boolean
+  supabaseUserId?: string | null
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -319,6 +333,7 @@ export type StaffUserUpdateInput = {
   role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supabaseUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -334,6 +349,7 @@ export type StaffUserUncheckedUpdateInput = {
   role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supabaseUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -349,6 +365,7 @@ export type StaffUserCreateManyInput = {
   role?: $Enums.StaffRole
   passwordHash: string
   isActive?: boolean
+  supabaseUserId?: string | null
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -361,6 +378,7 @@ export type StaffUserUpdateManyMutationInput = {
   role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supabaseUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -373,6 +391,7 @@ export type StaffUserUncheckedUpdateManyInput = {
   role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supabaseUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -385,6 +404,7 @@ export type StaffUserCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  supabaseUserId?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -397,6 +417,7 @@ export type StaffUserMaxOrderByAggregateInput = {
   role?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  supabaseUserId?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -409,6 +430,7 @@ export type StaffUserMinOrderByAggregateInput = {
   role?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  supabaseUserId?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -481,6 +503,7 @@ export type StaffUserCreateWithoutSessionsInput = {
   role?: $Enums.StaffRole
   passwordHash: string
   isActive?: boolean
+  supabaseUserId?: string | null
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -495,6 +518,7 @@ export type StaffUserUncheckedCreateWithoutSessionsInput = {
   role?: $Enums.StaffRole
   passwordHash: string
   isActive?: boolean
+  supabaseUserId?: string | null
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -525,6 +549,7 @@ export type StaffUserUpdateWithoutSessionsInput = {
   role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supabaseUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -539,6 +564,7 @@ export type StaffUserUncheckedUpdateWithoutSessionsInput = {
   role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supabaseUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -553,6 +579,7 @@ export type StaffUserCreateWithoutStatusChangesInput = {
   role?: $Enums.StaffRole
   passwordHash: string
   isActive?: boolean
+  supabaseUserId?: string | null
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -567,6 +594,7 @@ export type StaffUserUncheckedCreateWithoutStatusChangesInput = {
   role?: $Enums.StaffRole
   passwordHash: string
   isActive?: boolean
+  supabaseUserId?: string | null
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -597,6 +625,7 @@ export type StaffUserUpdateWithoutStatusChangesInput = {
   role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supabaseUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -611,6 +640,7 @@ export type StaffUserUncheckedUpdateWithoutStatusChangesInput = {
   role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supabaseUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -625,6 +655,7 @@ export type StaffUserCreateWithoutStockMovementsInput = {
   role?: $Enums.StaffRole
   passwordHash: string
   isActive?: boolean
+  supabaseUserId?: string | null
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -639,6 +670,7 @@ export type StaffUserUncheckedCreateWithoutStockMovementsInput = {
   role?: $Enums.StaffRole
   passwordHash: string
   isActive?: boolean
+  supabaseUserId?: string | null
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -669,6 +701,7 @@ export type StaffUserUpdateWithoutStockMovementsInput = {
   role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supabaseUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -683,6 +716,7 @@ export type StaffUserUncheckedUpdateWithoutStockMovementsInput = {
   role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supabaseUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -746,6 +780,7 @@ export type StaffUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   role?: boolean
   passwordHash?: boolean
   isActive?: boolean
+  supabaseUserId?: boolean
   lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -762,6 +797,7 @@ export type StaffUserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   role?: boolean
   passwordHash?: boolean
   isActive?: boolean
+  supabaseUserId?: boolean
   lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -774,6 +810,7 @@ export type StaffUserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   role?: boolean
   passwordHash?: boolean
   isActive?: boolean
+  supabaseUserId?: boolean
   lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -786,12 +823,13 @@ export type StaffUserSelectScalar = {
   role?: boolean
   passwordHash?: boolean
   isActive?: boolean
+  supabaseUserId?: boolean
   lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type StaffUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "role" | "passwordHash" | "isActive" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["staffUser"]>
+export type StaffUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "role" | "passwordHash" | "isActive" | "supabaseUserId" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["staffUser"]>
 export type StaffUserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.StaffUser$sessionsArgs<ExtArgs>
   statusChanges?: boolean | Prisma.StaffUser$statusChangesArgs<ExtArgs>
@@ -815,6 +853,7 @@ export type $StaffUserPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     role: $Enums.StaffRole
     passwordHash: string
     isActive: boolean
+    supabaseUserId: string | null
     lastLoginAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1250,6 +1289,7 @@ export interface StaffUserFieldRefs {
   readonly role: Prisma.FieldRef<"StaffUser", 'StaffRole'>
   readonly passwordHash: Prisma.FieldRef<"StaffUser", 'String'>
   readonly isActive: Prisma.FieldRef<"StaffUser", 'Boolean'>
+  readonly supabaseUserId: Prisma.FieldRef<"StaffUser", 'String'>
   readonly lastLoginAt: Prisma.FieldRef<"StaffUser", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"StaffUser", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"StaffUser", 'DateTime'>

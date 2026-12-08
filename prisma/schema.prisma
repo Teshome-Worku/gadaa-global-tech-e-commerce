@@ -38,6 +38,13 @@ enum StaffRole {
   STAFF
 }
 
+enum StaffInvitationStatus {
+  PENDING
+  ACCEPTED
+  CANCELLED
+  EXPIRED
+}
+
 enum StockMovementType {
   ORDER_RESERVED
   ORDER_FULFILLED
@@ -238,6 +245,7 @@ model StaffUser {
   role         StaffRole @default(STAFF)
   passwordHash String
   isActive     Boolean   @default(true)
+  supabaseUserId String? @unique
   lastLoginAt  DateTime?
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
@@ -247,6 +255,27 @@ model StaffUser {
   stockMovements StockMovement[]
 
   @@index([role, isActive])
+}
+
+model StaffInvitation {
+  id             String                @id @default(cuid())
+  email          String
+  name           String
+  role           StaffRole
+  status         StaffInvitationStatus @default(PENDING)
+  supabaseUserId String?               @unique
+  invitedById    String
+  invitedByName  String
+  sentAt         DateTime              @default(now())
+  expiresAt      DateTime
+  acceptedAt     DateTime?
+  cancelledAt    DateTime?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email, status])
+  @@index([createdAt])
 }
 
 model StaffSession {

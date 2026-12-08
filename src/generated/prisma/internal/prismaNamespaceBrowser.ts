@@ -59,6 +59,7 @@ export const ModelName = {
   Order: 'Order',
   OrderItem: 'OrderItem',
   StaffUser: 'StaffUser',
+  StaffInvitation: 'StaffInvitation',
   StaffSession: 'StaffSession',
   OrderStatusHistory: 'OrderStatusHistory',
   StockMovement: 'StockMovement'
@@ -228,12 +229,33 @@ export const StaffUserScalarFieldEnum = {
   role: 'role',
   passwordHash: 'passwordHash',
   isActive: 'isActive',
+  supabaseUserId: 'supabaseUserId',
   lastLoginAt: 'lastLoginAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type StaffUserScalarFieldEnum = (typeof StaffUserScalarFieldEnum)[keyof typeof StaffUserScalarFieldEnum]
+
+
+export const StaffInvitationScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  role: 'role',
+  status: 'status',
+  supabaseUserId: 'supabaseUserId',
+  invitedById: 'invitedById',
+  invitedByName: 'invitedByName',
+  sentAt: 'sentAt',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  cancelledAt: 'cancelledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffInvitationScalarFieldEnum = (typeof StaffInvitationScalarFieldEnum)[keyof typeof StaffInvitationScalarFieldEnum]
 
 
 export const StaffSessionScalarFieldEnum = {

@@ -6,6 +6,7 @@ import { NextResponse } from "next/server";
 import type { StaffRole } from "@/generated/prisma/enums";
 import { getPrismaClient, isDatabaseConfigured } from "@/lib/db/prisma";
 import { verifyPassword } from "@/lib/auth/password";
+import { getSupabaseAdminClient } from "@/lib/auth/supabaseAdmin";
 
 export const STAFF_SESSION_COOKIE = "gadaa_staff_session";
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
@@ -66,6 +67,7 @@ export async function authenticateStaffUser(params: {
       role: true,
       passwordHash: true,
       isActive: true,
+      supabaseUserId: true,
     },
   });
 
@@ -76,6 +78,27 @@ export async function authenticateStaffUser(params: {
   const valid = await verifyPassword(params.password, user.passwordHash);
   if (!valid) {
     return { ok: false, reason: "Invalid email or password." };
+  }
+
+  // Link existing local accounts to Supabase Auth after a successful local login.
+  // Supabase remains optional for sign-in; this enables secure Auth recovery emails.
+  if (!user.supabaseUserId && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const { data: authUser, error } = await getSupabaseAdminClient().auth.admin.createUser({
+        email: user.email,
+        password: params.password,
+        email_confirm: true,
+        user_metadata: { staff_user_id: user.id, app_name: "Gadaa Global Technologies" },
+      });
+      if (!error && authUser.user) {
+        await prisma.staffUser.updateMany({
+          where: { id: user.id, supabaseUserId: null },
+          data: { supabaseUserId: authUser.user.id },
+        });
+      }
+    } catch (error) {
+      console.error("[authenticateStaffUser] Could not link Supabase recovery identity:", error);
+    }
   }
 
   const rawToken = crypto.randomBytes(32).toString("base64url");

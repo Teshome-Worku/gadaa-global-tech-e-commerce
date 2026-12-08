@@ -433,6 +433,23 @@ export type EnumStaffRoleWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStaffRoleFilter<$PrismaModel>
 }
 
+export type EnumStaffInvitationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.StaffInvitationStatus | Prisma.EnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StaffInvitationStatus[] | Prisma.ListEnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StaffInvitationStatus[] | Prisma.ListEnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStaffInvitationStatusFilter<$PrismaModel> | $Enums.StaffInvitationStatus
+}
+
+export type EnumStaffInvitationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StaffInvitationStatus | Prisma.EnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StaffInvitationStatus[] | Prisma.ListEnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StaffInvitationStatus[] | Prisma.ListEnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStaffInvitationStatusWithAggregatesFilter<$PrismaModel> | $Enums.StaffInvitationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStaffInvitationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStaffInvitationStatusFilter<$PrismaModel>
+}
+
 export type EnumStockMovementTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.StockMovementType | Prisma.EnumStockMovementTypeFieldRefInput<$PrismaModel>
   in?: $Enums.StockMovementType[] | Prisma.ListEnumStockMovementTypeFieldRefInput<$PrismaModel>
@@ -853,6 +870,23 @@ export type NestedEnumStaffRoleWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumStaffRoleFilter<$PrismaModel>
   _max?: Prisma.NestedEnumStaffRoleFilter<$PrismaModel>
+}
+
+export type NestedEnumStaffInvitationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.StaffInvitationStatus | Prisma.EnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StaffInvitationStatus[] | Prisma.ListEnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StaffInvitationStatus[] | Prisma.ListEnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStaffInvitationStatusFilter<$PrismaModel> | $Enums.StaffInvitationStatus
+}
+
+export type NestedEnumStaffInvitationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StaffInvitationStatus | Prisma.EnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StaffInvitationStatus[] | Prisma.ListEnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StaffInvitationStatus[] | Prisma.ListEnumStaffInvitationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStaffInvitationStatusWithAggregatesFilter<$PrismaModel> | $Enums.StaffInvitationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStaffInvitationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStaffInvitationStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumStockMovementTypeFilter<$PrismaModel = never> = {

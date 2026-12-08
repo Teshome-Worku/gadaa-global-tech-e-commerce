@@ -82,6 +82,11 @@ export type OrderItem = Prisma.OrderItemModel
  */
 export type StaffUser = Prisma.StaffUserModel
 /**
+ * Model StaffInvitation
+ * 
+ */
+export type StaffInvitation = Prisma.StaffInvitationModel
+/**
  * Model StaffSession
  * 
  */

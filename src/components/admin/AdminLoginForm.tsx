@@ -341,6 +341,11 @@ export function AdminLoginForm() {
                   </>
                 )}
               </button>
+              <div className="flex justify-end">
+                <Link href="/auth/reset-password" className="font-label text-label-sm text-blue-300 underline-offset-4 hover:text-white hover:underline">
+                  Forgot password?
+                </Link>
+              </div>
             </form>
 
             {/* Divider */}

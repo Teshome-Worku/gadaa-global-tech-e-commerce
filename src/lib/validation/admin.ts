@@ -143,7 +143,7 @@ export const UPDATE_INVENTORY_SETTINGS_SCHEMA = z.object({
   availableOnRequest: z.boolean().optional(),
 });
 
-export const CREATE_STAFF_USER_SCHEMA = z.object({
+export const INVITE_STAFF_SCHEMA = z.object({
   name: z
     .string()
     .trim()
@@ -156,11 +156,20 @@ export const CREATE_STAFF_USER_SCHEMA = z.object({
     .max(160)
     .transform((v) => v.toLowerCase()),
   role: z.enum(["ADMIN", "STAFF"]),
-  password: z
-    .string()
-    .min(10, "Password must be at least 10 characters.")
-    .max(200),
 });
+
+export const ACCEPT_STAFF_INVITATION_SCHEMA = z.object({
+  invitationId: z.string().trim().min(8).max(64),
+  accessToken: z.string().trim().min(20).max(4096),
+  password: z.string().min(10, "Password must be at least 10 characters.").max(200),
+});
+
+export const RESET_STAFF_PASSWORD_SCHEMA = z.object({
+  accessToken: z.string().trim().min(20).max(4096),
+  password: z.string().min(10, "Password must be at least 10 characters.").max(200),
+});
+
+export const UPDATE_STAFF_ROLE_SCHEMA = z.object({ role: z.enum(["ADMIN", "STAFF"]) });
 
 export const TOGGLE_STAFF_ACTIVE_SCHEMA = z.object({
   isActive: z.boolean(),

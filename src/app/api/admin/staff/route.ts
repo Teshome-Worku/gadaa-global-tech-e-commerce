@@ -1,20 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminApiSession } from "@/lib/auth/adminAuth";
 import { AdminOperationError } from "@/lib/services/admin/adminErrors";
-import {
-  createStaffUser,
-  listStaffUsers,
-} from "@/lib/services/admin/adminStaffService";
-import { CREATE_STAFF_USER_SCHEMA } from "@/lib/validation/admin";
+import { getStaffAccessSnapshot, sendStaffInvitation } from "@/lib/services/admin/adminStaffService";
+import { INVITE_STAFF_SCHEMA } from "@/lib/validation/admin";
 
 export async function GET() {
   const auth = await requireAdminApiSession("ADMIN");
   if (!auth.ok) return auth.response;
 
   try {
-    const users = await listStaffUsers();
+    const snapshot = await getStaffAccessSnapshot();
     return NextResponse.json(
-      { users },
+      snapshot,
       { status: 200, headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
@@ -39,7 +36,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const parsed = CREATE_STAFF_USER_SCHEMA.safeParse(body);
+    const parsed = INVITE_STAFF_SCHEMA.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
         {
@@ -50,9 +47,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const user = await createStaffUser(parsed.data);
+    const invitation = await sendStaffInvitation({ ...parsed.data, actor: auth.session.user });
     return NextResponse.json(
-      { user },
+      { invitation },
       { status: 201, headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
@@ -64,7 +61,7 @@ export async function POST(request: NextRequest) {
     }
     console.error("[POST /api/admin/staff] Error:", error);
     return NextResponse.json(
-      { error: "Failed to create staff user." },
+      { error: "Failed to send staff invitation." },
       { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }

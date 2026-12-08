@@ -55,6 +55,16 @@ export const StaffRole = {
 export type StaffRole = (typeof StaffRole)[keyof typeof StaffRole]
 
 
+export const StaffInvitationStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type StaffInvitationStatus = (typeof StaffInvitationStatus)[keyof typeof StaffInvitationStatus]
+
+
 export const StockMovementType = {
   ORDER_RESERVED: 'ORDER_RESERVED',
   ORDER_FULFILLED: 'ORDER_FULFILLED',
