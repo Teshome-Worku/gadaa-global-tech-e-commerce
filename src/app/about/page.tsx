@@ -52,9 +52,8 @@ const categoryImages: Record<string, { src: string; alt: string }> = {
 const phoneHref = (phone: string) =>
   `tel:+251${phone.replace(/\D/g, "").replace(/^0/, "")}`;
 
-const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  STORE_INFO.address
-)}`;
+const directionsHref =
+  "https://www.google.com/maps/place/Gadaa+Global+Technologies/@8.993469,38.7905582,83m/data=!3m1!1e3!4m14!1m7!3m6!1s0x164b85fcfdcfe717:0xac948a1024e4131!2sGadaa+Global+Technologies!8m2!3d8.9933971!4d38.7905711!16s%2Fg%2F11_07t_pp4!3m5!1s0x164b85fcfdcfe717:0xac948a1024e4131!8m2!3d8.9933971!4d38.7905711!16s%2Fg%2F11_07t_pp4?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D";
 
 export default function AboutPage() {
   return (
