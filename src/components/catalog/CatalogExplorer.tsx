@@ -53,6 +53,7 @@ export function CatalogExplorer({
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [currentPage, setCurrentPage] = useState(1);
+  const [desktopFiltersOpen, setDesktopFiltersOpen] = useState(true);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const catalogTopRef = useRef<HTMLDivElement>(null);
@@ -172,21 +173,24 @@ export function CatalogExplorer({
         ref={catalogTopRef}
         className="flex flex-col lg:flex-row items-start gap-6 scroll-mt-[calc(var(--site-header-height)+12px)]"
       >
-        {/* LEFT SIDEBAR (272px fixed width on lg+, sticky below Header with independent scroll) */}
-        <aside
-          aria-label="Product Filters"
-          className="hidden lg:block w-[272px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 lg:sticky lg:top-[calc(var(--site-header-height)+12px)] lg:max-h-[calc(100vh-var(--site-header-height)-24px)] lg:overflow-y-auto lg:overscroll-contain catalog-sidebar-scroll"
-        >
-          <ProductFilters
-            products={initialProducts}
-            categories={categories}
-            brands={brands}
-            filters={filters}
-            activeFilterCount={activeChips.length}
-            onChange={updateFilters}
-            onClearAll={handleClearAll}
-          />
-        </aside>
+        {/* Desktop filter sidebar can be collapsed to give the product grid more room. */}
+        {desktopFiltersOpen && (
+          <aside
+            aria-label="Product filters"
+            className="hidden lg:block w-[272px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 lg:sticky lg:top-[calc(var(--site-header-height)+12px)] lg:max-h-[calc(100vh-var(--site-header-height)-24px)] lg:overflow-y-auto lg:overscroll-contain catalog-sidebar-scroll"
+          >
+            <ProductFilters
+              products={initialProducts}
+              categories={categories}
+              brands={brands}
+              filters={filters}
+              activeFilterCount={activeChips.length}
+              onChange={updateFilters}
+              onClearAll={handleClearAll}
+              onClose={() => setDesktopFiltersOpen(false)}
+            />
+          </aside>
+        )}
 
         {/* RIGHT PRODUCT WORKSPACE */}
         <div className="flex-1 min-w-0 w-full flex flex-col">
@@ -209,6 +213,10 @@ export function CatalogExplorer({
               onRemoveChip={handleRemoveChip}
               onClearAll={handleClearAll}
               onOpenMobileFilters={() => setMobileFiltersOpen(true)}
+              desktopFiltersOpen={desktopFiltersOpen}
+              onToggleDesktopFilters={() =>
+                setDesktopFiltersOpen((open) => !open)
+              }
             />
           </div>
 
@@ -218,7 +226,11 @@ export function CatalogExplorer({
               onClearFilters={handleClearAll}
             />
           ) : viewMode === "grid" ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 items-stretch">
+            <div
+              className={`grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 items-stretch ${
+                desktopFiltersOpen ? "xl:grid-cols-4" : "xl:grid-cols-5"
+              }`}
+            >
               {paginatedProducts.map((product) => (
                 <ProductCard
                   key={product.id}

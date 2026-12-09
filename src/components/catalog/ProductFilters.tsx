@@ -33,6 +33,7 @@ interface ProductFiltersProps {
   activeFilterCount: number;
   onChange: (updater: (prev: FilterState) => FilterState) => void;
   onClearAll: () => void;
+  onClose?: () => void;
   hideHeader?: boolean;
 }
 
@@ -44,6 +45,7 @@ export function ProductFilters({
   activeFilterCount,
   onChange,
   onClearAll,
+  onClose,
   hideHeader = false,
 }: ProductFiltersProps) {
   const [brandSearch, setBrandSearch] = useState("");
@@ -227,16 +229,29 @@ export function ProductFilters({
               </span>
             )}
           </div>
-          {activeFilterCount > 0 && (
-            <button
-              type="button"
-              onClick={onClearAll}
-              className="inline-flex items-center gap-1 font-label text-label-md text-light-secondary hover:underline"
-            >
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Clear All</span>
-            </button>
-          )}
+          <div className="flex items-center gap-2">
+            {activeFilterCount > 0 && (
+              <button
+                type="button"
+                onClick={onClearAll}
+                className="inline-flex items-center gap-1 font-label text-label-md text-light-secondary hover:underline"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Clear All</span>
+              </button>
+            )}
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close product filters"
+                title="Close filters"
+                className="inline-flex h-8 w-8 items-center justify-center rounded border border-light-outline-variant text-light-on-surface-variant transition-colors hover:border-light-secondary hover:bg-light-surface-container hover:text-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
       )}
 

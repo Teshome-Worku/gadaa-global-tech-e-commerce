@@ -23,6 +23,8 @@ interface ProductToolbarProps {
   onRemoveChip: (chip: ActiveFilterChip) => void;
   onClearAll: () => void;
   onOpenMobileFilters: () => void;
+  desktopFiltersOpen: boolean;
+  onToggleDesktopFilters: () => void;
 }
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
@@ -48,6 +50,8 @@ export function ProductToolbar({
   onRemoveChip,
   onClearAll,
   onOpenMobileFilters,
+  desktopFiltersOpen,
+  onToggleDesktopFilters,
 }: ProductToolbarProps) {
   return (
     <div className="flex flex-col gap-3">
@@ -55,6 +59,23 @@ export function ProductToolbar({
       <div className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         {/* Search Within Catalog + Result Summary */}
         <div className="flex-1 flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
+          {!desktopFiltersOpen && (
+            <button
+              type="button"
+              onClick={onToggleDesktopFilters}
+              aria-label="Open product filters"
+              title="Open filters"
+              className="hidden lg:inline-flex shrink-0 items-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-label text-label-md text-light-primary transition-colors hover:border-light-secondary hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary"
+            >
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-light-secondary px-1 font-label text-[11px] leading-none text-light-on-secondary tabular-nums">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+          )}
           <div className="relative flex-1 xl:max-w-md flex items-center">
             <label htmlFor="catalog-inline-search" className="sr-only">
               Search within products
