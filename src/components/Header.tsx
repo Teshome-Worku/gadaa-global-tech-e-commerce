@@ -235,12 +235,6 @@ export function Header() {
               ))}
             </div>
 
-            <a
-              href="#bole-showroom"
-              className="hidden xl:inline-flex items-center gap-1.5 py-1.5 font-label text-label-md text-light-secondary hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>Bole Showroom Pickup</span>
-            </a>
           </div>
         </nav>
       </header>
