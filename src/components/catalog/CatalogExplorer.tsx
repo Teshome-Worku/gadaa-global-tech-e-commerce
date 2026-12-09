@@ -28,7 +28,8 @@ import { Pagination } from "./Pagination";
 import { EmptySearchResults } from "./EmptySearchResults";
 import { MobileFilterDrawer } from "./MobileFilterDrawer";
 
-const PAGE_SIZE = 12;
+const OPEN_FILTERS_PAGE_SIZE = 12;
+const COLLAPSED_FILTERS_PAGE_SIZE = 15;
 
 interface CatalogExplorerProps {
   initialProducts: CatalogProduct[];
@@ -77,17 +78,20 @@ export function CatalogExplorer({
   }, [initialProducts, filters, sortBy]);
 
   const totalMatching = filteredAndSorted.length;
-  const totalPages = Math.max(1, Math.ceil(totalMatching / PAGE_SIZE));
+  const pageSize = desktopFiltersOpen
+    ? OPEN_FILTERS_PAGE_SIZE
+    : COLLAPSED_FILTERS_PAGE_SIZE;
+  const totalPages = Math.max(1, Math.ceil(totalMatching / pageSize));
   const safePage = Math.min(currentPage, totalPages);
 
   const paginatedProducts = useMemo(() => {
-    const start = (safePage - 1) * PAGE_SIZE;
-    return filteredAndSorted.slice(start, start + PAGE_SIZE);
-  }, [filteredAndSorted, safePage]);
+    const start = (safePage - 1) * pageSize;
+    return filteredAndSorted.slice(start, start + pageSize);
+  }, [filteredAndSorted, pageSize, safePage]);
 
   const showingFrom =
-    totalMatching === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
-  const showingTo = Math.min(safePage * PAGE_SIZE, totalMatching);
+    totalMatching === 0 ? 0 : (safePage - 1) * pageSize + 1;
+  const showingTo = Math.min(safePage * pageSize, totalMatching);
 
   const activeChips = useMemo(
     () => buildActiveFilterChips(filters),
@@ -112,6 +116,11 @@ export function CatalogExplorer({
   function handlePageChange(page: number) {
     setCurrentPage(page);
     catalogTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function toggleDesktopFilters() {
+    setDesktopFiltersOpen((open) => !open);
+    setCurrentPage(1);
   }
 
   return (
@@ -187,7 +196,10 @@ export function CatalogExplorer({
               activeFilterCount={activeChips.length}
               onChange={updateFilters}
               onClearAll={handleClearAll}
-              onClose={() => setDesktopFiltersOpen(false)}
+              onClose={() => {
+                setDesktopFiltersOpen(false);
+                setCurrentPage(1);
+              }}
             />
           </aside>
         )}
@@ -214,9 +226,7 @@ export function CatalogExplorer({
               onClearAll={handleClearAll}
               onOpenMobileFilters={() => setMobileFiltersOpen(true)}
               desktopFiltersOpen={desktopFiltersOpen}
-              onToggleDesktopFilters={() =>
-                setDesktopFiltersOpen((open) => !open)
-              }
+              onToggleDesktopFilters={toggleDesktopFilters}
             />
           </div>
 
