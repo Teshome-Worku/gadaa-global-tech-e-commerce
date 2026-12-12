@@ -83,7 +83,6 @@ export const STORE_INFO = {
   phoneDisplay: "0900 011 333 | 0917 669 119",
   whatsappHref:
     "https://wa.me/251900011333?text=Hello%20Gadaa%20Global%20Technologies%2C%20I%20would%20like%20to%20inquire%20about%20a%20product.",
-  totalCatalogCount: 248,
 } as const;
 
 export const CATALOG_CATEGORIES: CatalogCategoryMeta[] = [
